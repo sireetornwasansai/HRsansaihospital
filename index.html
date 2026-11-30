@@ -716,6 +716,29 @@ table{min-width:0}
 .ln-bound[open]>summary::after{transform:rotate(-135deg)}
 .ln-bound>summary .meta{white-space:nowrap}
 .ln-bound[open]>summary{margin-bottom:12px}
+/* --- ปรับให้เรียบ: ตัดส่วนตกแต่งที่ไม่ช่วยให้อ่านหรือใช้งาน --- */
+.ph-title-ico:not([style]){display:none}
+.card{box-shadow:none}
+.logo,.thero-logo,.avatar{box-shadow:none}
+.card-t .ico{width:auto;height:auto;border-radius:0;background:none;color:var(--pri);font-size:20px}
+.dstage.tone-sky,.dstage.tone-cyan,.dstage.tone-violet,.dstage.tone-indigo,.dstage.tone-teal,.dstage.tone-fuchsia,.dstage.tone-blue{--t:#0b5a54;--tb:#e3f1f0}
+.ttips{margin:12px 0 0;font-size:14px;color:#d3efec}
+.tg{margin:0 0 18px;padding:0 2px}.tg h2{margin:0 0 8px;font-size:17px}.tg ul{margin:0;padding-left:20px;max-width:68ch}.tg li{margin:4px 0}
+.lgd{padding:0;overflow:hidden}
+.lgd>summary,.lg>summary{display:flex;align-items:baseline;gap:10px;cursor:pointer;list-style:none;font-weight:600}
+.lgd>summary::-webkit-details-marker,.lg>summary::-webkit-details-marker{display:none}
+.lgd>summary{min-height:56px;padding:14px 20px;font-size:17px;align-items:center}
+.lg>summary{min-height:48px;padding:10px 20px;align-items:center}
+.lgd>summary .meta,.lg>summary .meta{margin-left:auto;font-weight:400;font-size:14px}
+.lgd>summary::after,.lg>summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--pri-d);border-bottom:2px solid var(--pri-d);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.lgd[open]>summary::after,.lg[open]>summary::after{transform:rotate(-135deg) translateY(-1px)}
+.lgd[open]>summary{border-bottom:1px solid var(--line)}
+.lg{border-top:1px solid var(--line)}.lgd>summary+.lg{border-top:0}
+.lg-b{padding:0 20px 18px}.lg-b>.meta{margin:0 0 6px}
+.lg-b h3{margin:16px 0 8px;font-size:14px;font-weight:600;color:var(--mut)}
+.lg-b .legend{gap:10px}
+.legend .lt-h{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--pri-d)}
+@media(prefers-reduced-motion:reduce){.lgd>summary::after,.lg>summary::after{transition:none}}
 </style>
 </head>
 <body>
@@ -741,14 +764,14 @@ table{min-width:0}
 <!-- ===== ติดตามสถานะ ===== -->
 <section id="v-track" hidden>
  <nav class="crumbs" aria-label="breadcrumb"><a href="#track"><i class="ph-fill ph-house"></i> หน้าหลัก</a><i class="ph-bold ph-caret-right"></i><span>ระบบ อวช.</span><i class="ph-bold ph-caret-right"></i><span>ติดตามสถานะ</span></nav>
- <div class="page-head"><span class="ph-title-ico"><i class="ph-duotone ph-path"></i></span><div><h1>ติดตามสถานะ อวช.</h1><p>ดูว่าผลงานของท่านอยู่ขั้นตอนใด ใครกำลังพิจารณา และอยู่ในขั้นนี้มานานเท่าไร</p></div></div>
+ <div class="page-head"><div><h1>ติดตามสถานะ อวช.</h1><p>ดูว่าผลงานของท่านอยู่ขั้นตอนใด ใครกำลังพิจารณา และอยู่ในขั้นนี้มานานเท่าไร</p></div></div>
  <div class="card thero">
   <div class="thero-in">
    <img class="thero-logo" src="assets/logo.png" alt="" width="64" height="64">
    <form id="f-track" role="search"><div class="ig"><i class="ph ph-identification-card" aria-hidden="true"></i><input id="t-cid" inputmode="numeric" maxlength="17" autocomplete="off" placeholder="เลขบัตรประชาชน 13 หลัก" aria-label="เลขบัตรประชาชน 13 หลัก"></div>
     <button class="btn" id="t-go"><i class="ph-bold ph-magnifying-glass"></i> ติดตาม</button></form>
   </div>
-  <div class="ttips"><span><i class="ph ph-lock-simple-open"></i>ไม่ต้องเข้าสู่ระบบ</span><span><i class="ph ph-clock-counter-clockwise"></i>เห็นประวัติทุกขั้นตอน</span><span><i class="ph ph-chat-circle-text"></i>รับแจ้งเตือนทาง LINE ได้</span></div>
+  <p class="ttips">ไม่ต้องเข้าสู่ระบบ ดูประวัติได้ทุกขั้นตอน และรับแจ้งเตือนทาง LINE ได้เมื่อเชื่อมต่อ</p>
  </div>
  <div id="t-out" aria-live="polite"></div>
  <div id="t-guide"></div>
@@ -1459,16 +1482,22 @@ $('#df-del').onclick=()=>confirmBox({title:'ลบคำถาม '+FQE.id+'?',t
 $('#t-cid').addEventListener('input',e=>e.target.value=fmtCid(e.target.value));
 const legendStages=its=>{const tr=new Set((its||[]).map(i=>tierOf(i.track))),cur=new Set((its||[]).map(i=>i.status));return CFG.stages.filter(s=>cur.has(s.k)||(!s.lg&&(!s.tier||!its||!its.length||tr.has(s.tier))&&(!s.trk||!its||!its.length||its.some(gateOn))))};
 const legendHtml=its=>legendStages(its).map(s=>`<li>${chip(s.k)}<span class="t">${esc(s.h||'')}</span></li>`).join('');
+/* ความหมายของสถานะ: แยกตามเล่ม (เล่ม 1 / คำสั่งรักษาการ / เล่ม 2 / คำสั่งเลื่อน) แล้วแยกตามหน่วยงานในเล่ม — ซ่อนไว้ก่อน เปิดดูเมื่อต้องการ */
+const legendGroups=its=>{
+ const L=legendStages(its),cur=new Set((its||[]).map(i=>i.status)),both=!its||!its.length,TN=(CFG.tiers&&CFG.tiers.name)||{},LVN=CFG.lv||{};
+ return (CFG.books||[]).map(bk=>{
+  const ss=L.filter(s=>s.book===bk.n).sort((x,y)=>(x.ord||0)-(y.ord||0));if(!ss.length)return '';
+  const subs=[];ss.forEach(s=>{let g=subs.find(x=>x.l===s.lvl);if(!g)subs.push(g={l:s.lvl,a:[]});g.a.push(s)});
+  const open=ss.some(s=>cur.has(s.k))?' open':'';
+  return `<details class="lg"${open}><summary><b>${esc(bk.t)}</b><span class="meta">${ss.length} ขั้นตอน</span></summary><div class="lg-b">${bk.gate&&CFG.gateTrack?`<p class="meta">ใช้เฉพาะเส้นทาง ${esc(CFG.gateTrack)}</p>`:''}${subs.map(g=>`<h3>${esc(LVN[g.l]||g.l)}</h3><ul class="legend">${(()=>{let last='';return g.a.map(s=>{const tg=both&&s.tier?s.tier:'';let h='';if(both&&tg!==last)h=`<li class="lt-h">${tg?esc(TN[tg]||tg):'ทุกระดับ'}</li>`;last=tg;return h+`<li>${chip(s.k)}<span class="t">${esc(s.h||'')}</span></li>`}).join('')})()}</ul>`).join('')}</div></details>`}).join('')};
+const legendCard=its=>`<details class="card lgd"><summary><span>ความหมายของสถานะ</span><span class="meta">แยกตามเล่มและหน่วยงาน</span></summary>${legendGroups(its)}</details>`;
 function guideHtml(){
- const st=legendHtml();
- return `<div class="card"><h2>ท่านจะได้รับข้อมูลอะไรบ้าง</h2><div class="guide">
-  <div class="g"><i class="ph ph-flag-checkered"></i><div><h3>สถานะปัจจุบัน</h3><span class="meta">ดูว่าผลงานอยู่ขั้นตอนใด และระยะเวลาที่อยู่ในขั้นตอนนั้น</span></div></div>
-  <div class="g"><i class="ph ph-path"></i><div><h3>ขั้นตอนทั้งหมด</h3><span class="meta">เห็นภาพรวมตั้งแต่ยื่นเอกสารจนถึงผลการประเมิน</span></div></div>
-  <div class="g"><i class="ph ph-clock-counter-clockwise"></i><div><h3>ประวัติและหมายเหตุ</h3><span class="meta">วันเวลาที่สถานะเปลี่ยน และสิ่งที่ต้องแก้ไข (ถ้ามี)</span></div></div>
-  <div class="g"><i class="ph ph-chat-circle-text"></i><div><h3>แจ้งเตือนทาง LINE</h3><span class="meta">รับข้อความอัตโนมัติเมื่อสถานะเปลี่ยน พร้อมรูปหรือไฟล์ที่ HR ส่งเพิ่ม (เมื่อเชื่อมต่อ LINE)</span></div></div>
-  <div class="g"><i class="ph ph-signature"></i><div><h3>สถานะการลงนาม</h3><span class="meta">ทุกจุดที่ต้องลงนาม (ผอ. / นพ.สสจ. / ผู้ว่าราชการจังหวัด) มีสถานะเดียวต่อผู้ลงนาม (เช่น “ผอ.โรงพยาบาลลงนาม”) พร้อมเกณฑ์จำนวนวัน</span></div></div>
-  <div class="g"><i class="ph ph-paperclip"></i><div><h3>แนบไฟล์เล่ม 2 เพิ่มเติม</h3><span class="meta">ส่งไฟล์เล่ม 2 หรือฉบับแก้ไขให้งานทรัพยากรบุคคลได้เองในหน้าผลการติดตาม</span></div></div></div></div>
-  <div class="card"><h2>ความหมายของสถานะ</h2><ul class="legend">${st}</ul></div>`}
+ return `<div class="tg"><h2>เมื่อกรอกเลขบัตรแล้วจะเห็นอะไร</h2><ul>
+  <li>สถานะปัจจุบัน และเวลาที่ผลงานอยู่ในขั้นตอนนั้น</li>
+  <li>ขั้นตอนทั้งหมดตั้งแต่ยื่นเอกสารจนถึงผลการประเมิน</li>
+  <li>วันเวลาที่สถานะเปลี่ยน และสิ่งที่ต้องแก้ไข (ถ้ามี)</li>
+  <li>ส่งไฟล์เล่ม 2 หรือฉบับแก้ไขให้กลุ่มงานทรัพยากรบุคคลได้ในหน้าผลการติดตาม</li>
+  <li>รับข้อความทาง LINE เมื่อสถานะเปลี่ยน พร้อมไฟล์ที่ HR ส่งเพิ่ม (ต้องเชื่อมต่อ LINE ก่อน)</li></ul></div>${legendCard()}`}
 $('#f-track').addEventListener('submit',async e=>{e.preventDefault();const b=$('#t-go'),o=$('#t-out'),inp=$('#t-cid');const cid=inp.value.replace(/\D/g,'');
  if(cid.length!==13){inp.setAttribute('aria-invalid','true');inp.focus();return msg(o,'กรุณากรอกเลขบัตรประชาชนให้ครบ 13 หลัก')}
  inp.removeAttribute('aria-invalid');busy(b,1,'กำลังค้นหา...');o.innerHTML=checkHtml('กำลังตรวจสอบข้อมูลเดิมของท่าน',['ค้นหารายการยื่นเอกสาร','ตรวจสอบสถานะล่าสุด','ตรวจสอบการเชื่อมต่อ LINE'])+skTrack();$('#t-guide').innerHTML='';
@@ -1580,7 +1609,7 @@ function renderTrack(d){const o=$('#t-out');
   <div class="dgrid"><div class="card tone-teal"><div class="card-t"><span class="ico"><i class="ph-duotone ph-identification-card"></i></span>ข้อมูลที่ยื่น</div><ul class="dl">${rows.map(r=>`<li><i class="ph-duotone ${r[0]}"></i><div><span>${r[1]}</span><b>${esc(r[2]||'-')}</b></div></li>`).join('')}</ul></div>
   <div class="card tone-violet"><div class="card-t"><span class="ico"><i class="ph-duotone ph-clock-counter-clockwise"></i></span>ความเคลื่อนไหว</div>${timelineHtml(it,d.notes||[])}</div></div></section>`}).join('');
  if(d.items.length)h+=lineCard(d);
- o.innerHTML=h;$('#t-guide').innerHTML=d.items.length?`<details class="card"><summary style="cursor:pointer;font-weight:600;min-height:44px">ความหมายของสถานะ</summary><ul class="legend" style="margin-top:12px">${legendHtml(d.items)}</ul></details>`:guideHtml();
+ o.innerHTML=h;$('#t-guide').innerHTML=d.items.length?legendCard(d.items):guideHtml();
  $('#t-re').onclick=()=>$('#t-go').click();$$('[data-copy]',o).forEach(b=>b.onclick=()=>copy(b.dataset.copy,'คัดลอกรหัส'));const lk=$('#t-link');if(lk)lk.onclick=openLink;bindQa();bindAtt();$$('[data-rate]',o).forEach(b=>b.onclick=()=>rateCase(b.dataset.rate));o.scrollIntoView({behavior:'smooth',block:'start'});rateAuto(d.items)}
 function qaCard(it){const th=it.qa||[],ln=LASTDATA&&LASTDATA.line&&LASTDATA.line.linked;
  return `<div class="card tone-indigo" data-qa="${esc(it.id)}"><div class="card-t"><span class="ico"><i class="ph-duotone ph-chats-circle"></i></span>ถาม-ตอบกับเจ้าหน้าที่</div>
