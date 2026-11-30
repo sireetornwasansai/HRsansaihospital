@@ -739,6 +739,41 @@ table{min-width:0}
 .lg-b .legend{gap:10px}
 .legend .lt-h{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--pri-d)}
 @media(prefers-reduced-motion:reduce){.lgd>summary::after,.lg>summary::after{transition:none}}
+/* ===== ความหมายของสถานะ: แท็บแยกเส้นทาง/ระดับ + timeline ประมาณการ ===== */
+.lgt{display:flex;gap:8px;overflow-x:auto;padding:14px 20px 4px;scrollbar-width:thin}
+.lgt-tab{flex:0 0 auto;min-width:168px;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 13px;cursor:pointer;display:grid;gap:1px}
+.lgt-tab b{font-size:15px}.lgt-tab span{font-size:13px;color:var(--mut)}
+.lgt-tab:hover{border-color:var(--pri)}
+.lgt-tab.on{border-color:var(--pri);background:#e3f1f0;box-shadow:0 0 0 1.5px var(--pri) inset}
+.lgt-tab:focus-visible{outline:3px solid #0f766e66;outline-offset:2px}
+.lgp{padding:6px 20px 20px}
+.lg-hero{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.lg-who{font-size:14px;color:var(--mut)}
+.lg-tot{font-size:26px;font-weight:700;color:var(--pri-d);line-height:1.3}.lg-tot small{font-size:14px;font-weight:400;color:var(--mut)}
+.lg-bar{display:flex;height:12px;border-radius:7px;overflow:hidden;margin:10px 0 8px;background:var(--line)}.lg-bar i{display:block;height:100%}
+.lg-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
+.lg-leg em{font-style:normal;display:inline-flex;align-items:center;gap:6px}.lg-leg em:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--lc)}
+.lg-est{background:var(--warnb);color:var(--warn);border-radius:10px;padding:10px 13px;font-size:14px;margin:0 0 6px}
+.lv-hos,.lv-ret,.lv-cmd{--lc:#0f766e;background:var(--lc)}.lv-act{--lc:#a21caf;background:var(--lc)}.lv-pho{--lc:#6d28d9;background:var(--lc)}.lv-gov{--lc:#4338ca;background:var(--lc)}.lv-zone{--lc:#0369a1;background:var(--lc)}.lv-cxl{--lc:#475569;background:var(--lc)}
+.lg-leg em,.lgo{background:none}
+.lgo{margin:20px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-weight:700;font-size:16px;color:var(--lc)}
+.lgo:before{content:"";width:12px;height:12px;border-radius:4px;background:var(--lc);align-self:center}
+.lgo small{font-weight:400;font-size:13px;color:var(--mut)}
+.lgl{list-style:none;margin:0 0 4px;padding:0 0 0 20px;border-left:3px solid var(--lc)}
+.lgs{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;display:grid;gap:6px}
+.lgs:before{content:"";position:absolute;left:-30px;top:15px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--lc)}
+.lgs.opt{border-style:dashed;background:var(--bg)}.lgs.opt:before{border-style:dashed}
+.lgs.dl{border-color:#f59e0b}
+.lgs.here{box-shadow:0 0 0 2px var(--pri)}.lgs.here:before{background:var(--pri)}
+.lgs-d{font-size:15px}.lgs-x{font-size:13px;color:var(--warn)}
+.lgs-m{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.lgs-m span{border:1px solid var(--line);border-radius:999px;padding:1px 10px;background:var(--bg)}
+.lgs-m .dd{background:var(--lc);border-color:var(--lc);color:#fff;font-weight:600}
+.lgs-m .bg{background:var(--warnb);border-color:transparent;color:var(--warn)}
+.lgs-m .hr{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+.lg-end{text-align:center;font-weight:700;color:var(--pri-d);margin:10px 0 0}
+@media(max-width:560px){.lgt{padding:12px 14px 4px}.lgp{padding:6px 14px 16px}.lgt-tab{min-width:150px}.lgl{padding-left:16px}.lgs:before{left:-26px}.lg-tot{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.lgt-tab{transition:none}}
 </style>
 </head>
 <body>
@@ -1482,15 +1517,43 @@ $('#df-del').onclick=()=>confirmBox({title:'ลบคำถาม '+FQE.id+'?',t
 $('#t-cid').addEventListener('input',e=>e.target.value=fmtCid(e.target.value));
 const legendStages=its=>{const tr=new Set((its||[]).map(i=>tierOf(i.track))),cur=new Set((its||[]).map(i=>i.status));return CFG.stages.filter(s=>cur.has(s.k)||(!s.lg&&(!s.tier||!its||!its.length||tr.has(s.tier))&&(!s.trk||!its||!its.length||its.some(gateOn))))};
 const legendHtml=its=>legendStages(its).map(s=>`<li>${chip(s.k)}<span class="t">${esc(s.h||'')}</span></li>`).join('');
-/* ความหมายของสถานะ: แยกตามเล่ม (เล่ม 1 / คำสั่งรักษาการ / เล่ม 2 / คำสั่งเลื่อน) แล้วแยกตามหน่วยงานในเล่ม — ซ่อนไว้ก่อน เปิดดูเมื่อต้องการ */
-const legendGroups=its=>{
- const L=legendStages(its),cur=new Set((its||[]).map(i=>i.status)),both=!its||!its.length,TN=(CFG.tiers&&CFG.tiers.name)||{},LVN=CFG.lv||{};
- return (CFG.books||[]).map(bk=>{
-  const ss=L.filter(s=>s.book===bk.n).sort((x,y)=>(x.ord||0)-(y.ord||0));if(!ss.length)return '';
-  const subs=[];ss.forEach(s=>{let g=subs.find(x=>x.l===s.lvl);if(!g)subs.push(g={l:s.lvl,a:[]});g.a.push(s)});
-  const open=ss.some(s=>cur.has(s.k))?' open':'';
-  return `<details class="lg"${open}><summary><b>${esc(bk.t)}</b><span class="meta">${ss.length} ขั้นตอน</span></summary><div class="lg-b">${bk.gate&&CFG.gateTrack?`<p class="meta">ใช้เฉพาะเส้นทาง ${esc(CFG.gateTrack)}</p>`:''}${subs.map(g=>`<h3>${esc(LVN[g.l]||g.l)}</h3><ul class="legend">${(()=>{let last='';return g.a.map(s=>{const tg=both&&s.tier?s.tier:'';let h='';if(both&&tg!==last)h=`<li class="lt-h">${tg?esc(TN[tg]||tg):'ทุกระดับ'}</li>`;last=tg;return h+`<li>${chip(s.k)}<span class="t">${esc(s.h||'')}</span></li>`}).join('')})()}</ul>`).join('')}</div></details>`}).join('')};
-const legendCard=its=>`<details class="card lgd"><summary><span>ความหมายของสถานะ</span><span class="meta">แยกตามเล่มและหน่วยงาน</span></summary>${legendGroups(its)}</details>`;
+/* ความหมายของสถานะ: แท็บแยกตามเส้นทาง/ระดับตำแหน่ง → เส้นเวลา (timeline) แยกตามหน่วยงาน พร้อมประมาณการระยะเวลา
+ * ข้อมูลทั้งหมดอ่านจาก CFG.stages (เกณฑ์วัน sla ใน Code.gs) — แก้ที่ Code.gs แล้วหน้านี้เปลี่ยนตามเอง */
+const LG_TABS=[
+ {id:'b1',book:1,t:'เล่ม 1 : ประเมินบุคคล',s:'ทุกระดับตำแหน่ง',who:'ใช้กับผู้ยื่นทุกระดับตำแหน่ง'},
+ {id:'bg',book:1.5,t:'คำสั่งรักษาการ',s:'เฉพาะชำนาญการ → ชำนาญการพิเศษ',who:'เฉพาะเส้นทางชำนาญการ → ชำนาญการพิเศษ — คั่นระหว่างเล่ม 1 และเล่ม 2'},
+ {id:'b2a',book:2,tier:'a',t:'เล่ม 2 : ประเมินผลงาน',s:'ระดับชำนาญการ / ชำนาญงาน',who:'ปฏิบัติการ → ชำนาญการ และ ปฏิบัติงาน → ชำนาญงาน · ผ่านโรงพยาบาล → สสจ.'},
+ {id:'b2b',book:2,tier:'b',t:'เล่ม 2 : ประเมินผลงาน',s:'ระดับชำนาญการพิเศษขึ้นไป',who:'ชำนาญการ → ชำนาญการพิเศษ, ชำนาญการพิเศษ → เชี่ยวชาญ, ชำนาญงาน → อาวุโส · ผ่านโรงพยาบาล → สสจ. → ศาลากลาง → เขตสุขภาพที่ 1'},
+ {id:'b3',book:3,t:'ออกคำสั่งเลื่อนระดับ',s:'ทุกระดับ · หลังจบเล่ม 2',who:'ขั้นตอนสุดท้ายก่อนปิดเคส'}
+];
+let LGITS=null;
+const lgSteps=(tb,its)=>{const cur=new Set((its||[]).map(i=>i.status));return CFG.stages.filter(s=>s.book===tb.book&&!s.cancel&&(cur.has(s.k)||!s.lg)&&(!tb.tier||!s.tier||s.tier===tb.tier)).sort((x,y)=>(x.ord||0)-(y.ord||0))};
+const lgTabs=its=>{const has=its&&its.length,tr=new Set((its||[]).map(i=>tierOf(i.track)));return LG_TABS.filter(t=>!has||(t.book===1.5?its.some(gateOn):t.tier?tr.has(t.tier):true)).filter(t=>lgSteps(t,its).length)};
+const lgDefault=(tabs,its)=>{if(its&&its.length){const k=its[0].status,f=tabs.find(t=>lgSteps(t,its).some(s=>s.k===k));if(f)return f.id}return tabs[0]&&tabs[0].id};
+const lgDl=s=>/สำหรับส่งเล่ม 2/.test(s.rng||'');   /* ขั้นตอน "กำหนดเวลา" 180 วัน (ไม่ใช่เวลาดำเนินการ) */
+function lgPanel(id,its){
+ const tb=LG_TABS.find(t=>t.id===id);if(!tb)return '';
+ const L=lgSteps(tb,its),cur=new Set((its||[]).map(i=>i.status)),LVN=CFG.lv||{},gate=!!(its&&its.some(gateOn));
+ const opt=s=>!!(s.fix||s.rep),cnt=s=>!opt(s)&&!lgDl(s)&&!s.lg&&s.sla>0;
+ const C=L.filter(cnt),tot=C.reduce((a,s)=>a+s.sla,0),by={};C.forEach(s=>by[s.lvl]=(by[s.lvl]||0)+s.sla);
+ const hasOpt=L.some(opt),hasVar=C.some(s=>s.sla>=90);
+ let h=`<div class="lg-hero"><div class="lg-who">${esc(tb.who)}</div>`;
+ if(tot)h+=`<div class="lg-tot">ประมาณ ${tot} วัน <small>(รวมเกณฑ์สูงสุดแต่ละขั้นตอน ไม่รวมรอบแก้ไข)</small></div><div class="lg-bar">${Object.keys(by).map(l=>`<i class="lv-${l}" style="width:${by[l]/tot*100}%" title="${esc(LVN[l]||l)} ${by[l]} วัน"></i>`).join('')}</div><div class="lg-leg">${Object.keys(by).map(l=>`<em class="lv-${l}">${esc(LVN[l]||l)} ${by[l]} วัน</em>`).join('')}</div>`;
+ else h+='<div class="lg-tot" style="font-size:17px">เส้นทางนี้ไม่มีเกณฑ์เวลาดำเนินการรวม — ดูกำหนดเวลาในแต่ละขั้นตอนด้านล่าง</div>';
+ h+=`</div><div class="lg-est"><b>เป็นเพียงการประมาณการ ระยะเวลาไม่แน่นอน</b> — ตัวเลขคือเกณฑ์สูงสุดที่ถือว่าปกติของแต่ละขั้นตอน ไม่ใช่ระยะเวลาที่รับประกัน เวลาจริงขึ้นกับหน่วยงาน คิวลงนาม รอบประชุม และการแก้ไขเอกสาร นับจากวันที่เข้าสู่ขั้นตอนนั้น (ไม่ใช่วันที่ยื่น)${hasVar?' ขั้นตอนที่มีคำว่า “ผันแปรมาก” อาจนานกว่านี้ได้':''}${hasOpt?' ขั้นตอนเส้นประเกิดเฉพาะเมื่อมีการแก้ไข และวนซ้ำได้หลายรอบ':''}</div>`;
+ let last='',open=false;
+ L.forEach(s=>{
+  if(s.lvl!==last){if(open)h+='</ol>';last=s.lvl;open=true;const lo=C.filter(x=>x.lvl===s.lvl).reduce((a,x)=>a+x.sla,0);h+=`<div class="lgo lv-${s.lvl}">${esc(LVN[s.lvl]||s.lvl)}${lo?`<small>ใช้เวลารวมประมาณ ${lo} วัน</small>`:''}</div><ol class="lgl lv-${s.lvl}">`}
+  const d=(s.hb&&gate)?s.hb:s.h,rg=(s.rngb&&gate)?s.rngb:s.rng,dl=lgDl(s),o=opt(s),v=s.sla>=90&&!o&&!dl;
+  const days=dl?`<span class="dd">กำหนด ${s.sla} วัน</span>`:s.sla?`<span class="dd">ไม่เกิน ${s.sla} วัน${v?' · ผันแปรมาก':''}</span>`:'<span>ไม่นับเวลา</span>';
+  h+=`<li class="lgs${o?' opt':''}${dl?' dl':''}${cur.has(s.k)?' here':''}">${chip(s.k,1)}<div class="lgs-d">${esc(d||'')}</div>${(!its||!its.length)&&s.hb&&s.rngb?`<div class="lgs-x">เส้นทาง ${esc(CFG.gateTrack||'')}: ${esc(s.rngb)}</div>`:''}<div class="lgs-m">${days}${s.o?`<span>ผู้รับผิดชอบ: ${esc(s.o)}</span>`:''}${o?'<span class="bg">อาจเกิดขึ้น · ทำซ้ำได้</span>':''}${dl?'<span class="bg">กำหนดเวลา ไม่ใช่เวลาดำเนินการ</span>':''}${s.lg?'<span class="bg">ขั้นตอนเดิม</span>':''}${cur.has(s.k)?'<span class="hr">ท่านอยู่ที่นี่</span>':''}</div></li>`;
+ });
+ if(open)h+='</ol>';
+ if(L.some(s=>s.end))h+='<div class="lg-end">ปิดเคส ✓</div>';
+ return h}
+const legendCard=its=>{LGITS=its||null;const tabs=lgTabs(its);if(!tabs.length)return '';const d=lgDefault(tabs,its);
+ return `<details class="card lgd"${its&&its.length?'':' open'}><summary><span>ความหมายของสถานะ</span><span class="meta">แยกตามเส้นทางและระดับตำแหน่ง</span></summary><div class="lgt" role="tablist" aria-label="เลือกเส้นทางการประเมิน">${tabs.map(t=>`<button type="button" role="tab" class="lgt-tab${d===t.id?' on':''}" aria-selected="${d===t.id}" data-lg="${t.id}"><b>${esc(t.t)}</b><span>${esc(t.s)}</span></button>`).join('')}</div><div class="lgp" role="tabpanel">${lgPanel(d,its)}</div></details>`};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.lgt-tab');if(!b)return;const w=b.closest('.lgd');w.querySelectorAll('.lgt-tab').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});w.querySelector('.lgp').innerHTML=lgPanel(b.dataset.lg,LGITS)});
 function guideHtml(){
  return `<div class="tg"><h2>เมื่อกรอกเลขบัตรแล้วจะเห็นอะไร</h2><ul>
   <li>สถานะปัจจุบัน และเวลาที่ผลงานอยู่ในขั้นตอนนั้น</li>
