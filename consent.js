@@ -5,7 +5,7 @@
  *  2) ทรัพยากรภายนอกที่ไม่จำเป็นต่อการแสดงหน้าประกาศ (ฟอนต์/ไอคอน = data-assets, สถิติ = data-analytics) ไม่โหลดจนกว่าจะกดรับทราบ
  *     สถิติการใช้งานเป็นตัวเลือก ปิดเป็นค่าตั้งต้น และโหลดเฉพาะเมื่อผู้ใช้เปิดเองเท่านั้น
  *  3) ผลการเลือกเก็บในเครื่องคีย์ awc_pdpa (อายุ 1 ปี หรือเมื่อเปลี่ยน VER) และส่งหลักฐานแบบไม่ระบุตัวตนไปบันทึก (consentLog)
- *  4) เปลี่ยน/ถอนได้ทุกเมื่อที่ลิงก์ "ความเป็นส่วนตัวและคุกกี้" ท้ายหน้า หรือเรียก PDPA.open()
+ *  4) เปลี่ยน/ถอนได้ทุกเมื่อที่ลิงก์ "การใช้ข้อมูลของท่าน" ท้ายหน้า หรือเรียก PDPA.open()
  *
  * วิธีใส่ในหน้าเว็บ (ต้องเป็นสคริปต์แรกใน <head>):
  *   <script src="consent.js" data-logo="assets/logo.png" data-assets="URL1 URL2" data-analytics="https://…/t.js" data-site="…"></script>
@@ -92,56 +92,57 @@
 
   /* ---------- เนื้อหา ---------- */
   function contactHtml() {
-    var r = '<li>ผู้ควบคุมข้อมูล: ' + ORG + '</li><li>ติดต่อเจ้าหน้าที่กลุ่มงานทรัพยากรบุคคลโดยตรงในเวลาราชการ</li>';
+    var r = '<li>หน่วยงานที่ดูแลข้อมูล: ' + ORG + '</li><li>ติดต่อเจ้าหน้าที่กลุ่มงานทรัพยากรบุคคลได้โดยตรงในเวลาราชการ</li>';
     if (CONTACT.email) r += '<li>อีเมล: <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a></li>';
     if (CONTACT.phone) r += '<li>โทรศัพท์: ' + CONTACT.phone + '</li>';
     return r;
   }
-  var INTRO = '<p id="pdpa-d">ระบบนี้ใช้เลขบัตรประชาชน ชื่อ ตำแหน่ง และเอกสารที่ท่านแนบ เพื่อรับเรื่องและแจ้งสถานะการประเมินผลงาน (อวช.) เท่านั้น</p>' +
-    '<p>“ยอมรับทั้งหมด” รวมการเก็บสถิติการใช้งาน ซึ่งไม่บังคับ หากไม่ต้องการ เลือก “เฉพาะที่จำเป็น” ได้</p>';
+  var INTRO = '<p id="pdpa-d">ระบบนี้ใช้เลขบัตรประชาชน ชื่อ ตำแหน่ง และเอกสารที่ท่านแนบ เพื่อรับเรื่องและแจ้งความคืบหน้าการประเมินผลงาน (อวช.) เท่านั้น</p>' +
+    '<p>ปุ่ม “ยอมรับทั้งหมด” รวมการนับจำนวนผู้เข้าใช้งานด้วย ซึ่งไม่บังคับ ถ้าไม่ต้องการ กด “ดูรายละเอียด” แล้วเลือก “เฉพาะที่จำเป็น” ได้</p>';
+  var SAND = 'SAND Tools ซึ่งเป็นเครื่องมือกลางสำหรับเฝ้าระวังข้อมูลของกลุ่มงาน ที่ผู้พัฒนาระบบเข้าถึงได้แต่เพียงผู้เดียว';
   var MORE = [
-    '<h3>ข้อมูลที่เก็บและใช้เพื่ออะไร</h3><ul>',
-    '<li>เลขบัตรประชาชน ชื่อ-สกุล ตำแหน่ง หน่วยงาน ข้อมูลติดต่อ: ยืนยันตัวตน ระบุผู้ยื่น และติดต่อกลับ (ภารกิจของรัฐ)</li>',
-    '<li>ชื่อผลงานและไฟล์ที่แนบ: พิจารณาผลงานตามขั้นตอนการประเมิน (ภารกิจของรัฐ)</li>',
-    '<li>รหัสผู้ใช้ LINE: ส่งแจ้งเตือนสถานะ เฉพาะผู้ที่เชื่อมต่อเอง (ความยินยอมของท่าน) ยกเลิกได้โดยพิมพ์ “ยกเลิกการผูก” ในแชท</li>',
-    '<li>บันทึกการใช้งาน (เวลา การดำเนินการ): รักษาความปลอดภัยและตรวจสอบย้อนหลัง (ภารกิจของรัฐ)</li></ul>',
-    '<h3>ผู้ที่ได้รับข้อมูล</h3><ul>',
-    '<li><b>Google</b> (Sheets, Drive, Apps Script): ฐานข้อมูลและที่เก็บไฟล์</li>',
-    '<li><b>Vercel</b>: โฮสต์เว็บและส่งต่อคำขอไประบบหลังบ้าน</li>',
+    '<h3>ข้อมูลที่เก็บและใช้ทำอะไร</h3><ul>',
+    '<li>เลขบัตรประชาชน ชื่อ-สกุล ตำแหน่ง หน่วยงาน และข้อมูลติดต่อ: ใช้ยืนยันว่าเป็นท่าน ค้นหาเรื่องของท่าน และติดต่อกลับ (ตามหน้าที่ของหน่วยงานรัฐ)</li>',
+    '<li>ชื่อผลงานและไฟล์ที่แนบ: ใช้พิจารณาผลงานตามขั้นตอนการประเมิน (ตามหน้าที่ของหน่วยงานรัฐ)</li>',
+    '<li>รหัสบัญชี LINE: ใช้ส่งแจ้งเตือนความคืบหน้า เฉพาะผู้ที่เชื่อมต่อเอง (เพราะท่านยินยอม) ยกเลิกได้โดยพิมพ์ “ยกเลิกการผูก” ในแชท</li>',
+    '<li>ประวัติการใช้งานระบบ (เวลาและสิ่งที่ทำ): ใช้ป้องกันการใช้งานผิดปกติและตรวจสอบย้อนหลัง (ตามหน้าที่ของหน่วยงานรัฐ)</li></ul>',
+    '<h3>ใครได้รับข้อมูลบ้าง</h3><ul>',
+    '<li><b>Google</b>: เป็นที่เก็บข้อมูลและไฟล์เอกสารของระบบ</li>',
+    '<li><b>Vercel</b>: ผู้ให้บริการที่ทำให้หน้าเว็บนี้เปิดใช้งานได้</li>',
     '<li><b>LINE</b>: เฉพาะผู้ที่เชื่อมต่อ เพื่อส่งข้อความแจ้งเตือน</li>',
-    '<li><b>Google Fonts และ jsDelivr</b>: ส่งฟอนต์และไอคอน ผู้ให้บริการจะเห็น IP ของท่าน โหลดหลังกดตอบรับเท่านั้น</li>',
-    '<li><b>SAND Tools</b>: นับจำนวนผู้เข้าใช้และจุดที่ระบบขัดข้อง เฉพาะเมื่อท่านยอมรับสถิติ</li></ul>',
-    '<p>ผู้ให้บริการบางรายอยู่นอกประเทศไทย ข้อมูลอาจถูกประมวลผลในต่างประเทศ เจ้าหน้าที่ที่ได้รับมอบหมายเท่านั้นที่เข้าถึงข้อมูลผู้ยื่นผ่านการเข้าสู่ระบบ</p>',
-    '<h3>ระยะเวลาเก็บและความปลอดภัย</h3><ul>',
+    '<li><b>Google Fonts และ jsDelivr</b>: ส่งตัวอักษรและสัญลักษณ์ให้หน้าเว็บ ผู้ให้บริการจะเห็นเลขที่อยู่อินเทอร์เน็ต (IP) ของท่าน และจะโหลดหลังจากท่านกดตอบรับเท่านั้น</li>',
+    '<li><b>' + SAND + '</b>: ใช้นับจำนวนผู้เข้าใช้งานและตรวจดูจุดที่ระบบขัดข้อง จะทำงานเฉพาะเมื่อท่านยอมรับ</li></ul>',
+    '<p>ผู้ให้บริการบางรายอยู่นอกประเทศไทย ข้อมูลจึงอาจถูกเก็บหรือใช้งานในต่างประเทศ เจ้าหน้าที่ที่ได้รับมอบหมายเท่านั้นที่เปิดดูข้อมูลผู้ยื่นได้ โดยต้องเข้าสู่ระบบก่อน</p>',
+    '<h3>เก็บนานแค่ไหน และปลอดภัยอย่างไร</h3><ul>',
     '<li>เก็บเท่าที่จำเป็นต่อการประเมินผลงาน และตามระเบียบการเก็บเอกสารของทางราชการ</li>',
-    '<li>การเชื่อมต่อเข้ารหัสด้วย HTTPS และข้อมูลผู้ยื่นไม่ถูกเก็บในแคชของเบราว์เซอร์</li></ul>',
-    '<h3>สิ่งที่เก็บในอุปกรณ์ของท่าน</h3>',
-    '<p>มีเฉพาะที่จำเป็นต่อการทำงาน เช่น ผลการเลือกนี้ (เก็บ 1 ปี แล้วถามใหม่) โทเค็นเข้าสู่ระบบของเจ้าหน้าที่ และค่าตั้งค่าเพื่อให้หน้าเปิดเร็ว ระบบยังส่งหลักฐานแบบไม่ระบุตัวตน (รหัสสุ่ม เวลา เวอร์ชันประกาศ ตัวเลือก) ไปบันทึกเพื่อแสดงว่าได้แจ้งท่านแล้ว</p>',
+    '<li>ข้อมูลที่ส่งผ่านระบบถูกเข้ารหัสระหว่างทาง และไม่เก็บข้อมูลผู้ยื่นค้างไว้ในเครื่องของท่าน</li></ul>',
+    '<h3>สิ่งที่จดจำไว้ในเครื่องของท่าน</h3>',
+    '<p>มีเฉพาะที่จำเป็นต่อการใช้งาน เช่น ผลการเลือกในหน้านี้ (จำไว้ 1 ปี แล้วถามใหม่) และค่าตั้งค่าที่ทำให้หน้าเว็บเปิดเร็ว ระบบยังบันทึกไว้ว่ามีผู้กดรับทราบประกาศนี้เมื่อใดและเลือกอะไร โดยไม่ระบุว่าเป็นใคร เพื่อเป็นหลักฐานว่าได้แจ้งท่านแล้ว</p>',
     '<details><summary>ดูรายการ</summary><ul>',
-    '<li><code>awc_pdpa</code> ผลการเลือกในประกาศนี้</li>',
-    '<li><code>awc_tk</code> โทเค็นเข้าสู่ระบบ เฉพาะเจ้าหน้าที่ที่ล็อกอิน</li>',
-    '<li><code>awc_cfg</code> ค่าตั้งค่าระบบ (ขั้นตอนและชื่อหน่วยงาน)</li>',
-    '<li><code>awc_fv</code> <code>awc_mn</code> <code>awc_notes</code> <code>awc_lt_uid</code> ความชอบส่วนตัว เช่น คำถามที่ให้คะแนนแล้ว หน้าคู่มือที่อ่านค้าง ข้อความสำเร็จรูปของเจ้าหน้าที่</li>',
-    '<li><code>spk</code> <code>dcl</code> <code>dcg-*</code> ค่าชั่วคราว หายเมื่อปิดแท็บ</li>',
-    '<li>แคชไฟล์หน้าเว็บ (service worker) ไม่มีข้อมูลผู้ยื่น</li></ul></details>',
+    '<li>ผลการเลือกในหน้านี้</li>',
+    '<li>ข้อมูลที่ยืนยันว่าเข้าสู่ระบบแล้ว (เฉพาะเจ้าหน้าที่)</li>',
+    '<li>ค่าตั้งค่าของระบบ เช่น รายชื่อขั้นตอนและชื่อหน่วยงาน</li>',
+    '<li>ความชอบส่วนตัว เช่น คำถามที่เคยให้คะแนนแล้ว หน้าคู่มือที่อ่านค้างไว้ และข้อความสำเร็จรูปที่เจ้าหน้าที่บันทึกไว้</li>',
+    '<li>ค่าชั่วคราวที่หายไปเมื่อปิดแท็บ</li>',
+    '<li>ไฟล์หน้าเว็บที่เครื่องจำไว้เพื่อให้เปิดเร็ว ไม่มีข้อมูลของผู้ยื่น</li></ul></details>',
     '<h3>สิทธิของท่าน</h3>',
-    '<p>ขอเข้าถึงและรับสำเนาข้อมูล ขอให้แก้ไข ลบหรือระงับการใช้ คัดค้านการประมวลผล ถอนความยินยอม และร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล</p><ul>' + contactHtml() + '</ul>',
+    '<p>ท่านขอดูและขอสำเนาข้อมูลของตนได้ ขอให้แก้ไขให้ถูกต้อง ขอให้ลบหรือหยุดใช้ ขอไม่ให้ใช้ข้อมูลในบางกรณี ถอนความยินยอมที่เคยให้ไว้ และร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคลได้</p><ul>' + contactHtml() + '</ul>',
     '<p><small>ประกาศฉบับ ' + VERTXT + '</small></p>',
-    '<div class="only-set"><h3>สถิติการใช้งาน</h3><p>นับจำนวนผู้เข้าใช้และจุดที่ระบบขัดข้อง ผ่าน SAND Tools ปิดไว้จนกว่าท่านจะเปิดเอง</p>',
-    '<button type="button" class="pdpa-sw" role="switch" aria-checked="false" data-act="sw" aria-labelledby="pdpa-an"><span id="pdpa-an">เก็บสถิติการใช้งาน (ไม่บังคับ)</span><span class="pdpa-sw-s"><span class="pdpa-sr" id="pdpa-sv">ปิด</span><i></i></span></button></div>'
+    '<div class="only-set"><h3>นับจำนวนผู้เข้าใช้งาน</h3><p>ใช้ ' + SAND + ' เพื่อนับจำนวนผู้เข้าใช้งานและตรวจดูจุดที่ระบบขัดข้อง ปิดไว้จนกว่าท่านจะเปิดเอง</p>',
+    '<button type="button" class="pdpa-sw" role="switch" aria-checked="false" data-act="sw" aria-labelledby="pdpa-an"><span id="pdpa-an">นับจำนวนผู้เข้าใช้งาน (ไม่บังคับ)</span><span class="pdpa-sw-s"><span class="pdpa-sr" id="pdpa-sv">ปิด</span><i></i></span></button></div>'
   ].join('');
 
   var DECLINED = '<div class="pdpa-dec" hidden id="pdpa-dec"><h2 tabindex="-1" id="pdpa-dt">ยังใช้ระบบออนไลน์ไม่ได้</h2><p>ระบบต้องใช้ข้อมูลตามที่ระบุจึงจะทำงานได้ ท่านยังติดต่อยื่นเอกสารและสอบถามสถานะได้โดยตรงที่ ' + ORG + '</p>' +
     '<button type="button" class="pdpa-b pri" data-act="back">กลับไปอ่านประกาศ</button></div>';
 
   /* ---------- หน้าต่าง ---------- */
-  var root, card, bd, ft, live, prev, mode = 'gate', on = 0;
+  var root, card, bd, ft, live, prev, mode = 'gate', on = 0, minShown = 0;
   function build() {
     if (root) return;
     var s = D.createElement('style'); s.id = 'pdpa-css'; s.textContent = CSS; D.head.appendChild(s);
     root = D.createElement('div'); root.id = 'pdpa-root'; root.hidden = true;
     root.innerHTML = '<div class="pdpa-ov"><section class="pdpa-card" role="dialog" aria-modal="true" aria-labelledby="pdpa-t" aria-describedby="pdpa-d" tabindex="-1">' +
-      '<div class="pdpa-hd"><img src="' + LOGO + '" alt="" width="40" height="40"><h2 id="pdpa-t">ความเป็นส่วนตัวและคุกกี้</h2></div>' +
+      '<div class="pdpa-hd"><img src="' + LOGO + '" alt="" width="40" height="40"><h2 id="pdpa-t">การใช้ข้อมูลของท่าน</h2></div>' +
       '<div class="pdpa-bd" id="pdpa-bd" tabindex="0">' + INTRO +
       '<button type="button" class="pdpa-tg only-gate" data-act="more" aria-expanded="false" aria-controls="pdpa-more">ดูรายละเอียด</button>' +
       '<div class="pdpa-more" id="pdpa-more" hidden>' + MORE + '</div></div>' + DECLINED + '<div class="pdpa-ft" id="pdpa-ft"></div></section></div><div class="pdpa-sr" role="status" aria-live="polite" id="pdpa-live"></div>';
@@ -162,13 +163,15 @@
   function expand(v) {
     var m = root.querySelector('#pdpa-more'), t = root.querySelector('.pdpa-tg');
     m.hidden = !v; t.setAttribute('aria-expanded', v ? 'true' : 'false'); t.textContent = v ? 'ซ่อนรายละเอียด' : 'ดูรายละเอียด';
+    if (v) minShown = 1;
+    var mb = ft.querySelector('[data-act="min"]'); if (mb) mb.hidden = !minShown;   // ปุ่ม "เฉพาะที่จำเป็น" ซ่อนไว้ก่อน แสดงเมื่อผู้ใช้กดดูรายละเอียด
   }
   function paintFt() {
     card.classList.toggle('set', mode === 'settings');
     if (mode === 'gate') {
-      ft.innerHTML = '<button type="button" class="pdpa-b pri" data-act="all">ยอมรับทั้งหมด</button><button type="button" class="pdpa-b" data-act="min">เฉพาะที่จำเป็น</button><button type="button" class="pdpa-lk2" data-act="decline">ไม่ยอมรับ</button>';
+      ft.innerHTML = '<button type="button" class="pdpa-b pri" data-act="all">ยอมรับทั้งหมด</button><button type="button" class="pdpa-b" data-act="min" hidden>เฉพาะที่จำเป็น</button><button type="button" class="pdpa-lk2" data-act="decline">ไม่ยอมรับ</button>';
     } else {
-      ft.innerHTML = '<button type="button" class="pdpa-b pri" data-act="ok">บันทึกการเลือก</button><button type="button" class="pdpa-b" data-act="close">ปิด</button><button type="button" class="pdpa-lk2" data-act="wipe">ล้างข้อมูลที่เก็บในเครื่องนี้</button>';
+      ft.innerHTML = '<button type="button" class="pdpa-b pri" data-act="ok">บันทึกการเลือก</button><button type="button" class="pdpa-b" data-act="close">ปิด</button><button type="button" class="pdpa-lk2" data-act="wipe">ล้างข้อมูลที่จำไว้ในเครื่องนี้</button>';
     }
     paintSw();
   }
@@ -220,7 +223,7 @@
   function footLink() {
     var ft0 = D.querySelector('footer'); if (!ft0 || D.getElementById('pdpa-fl')) return;
     var d = D.createElement('div'); d.id = 'pdpa-fl'; d.className = 'pdpa-fl';
-    d.innerHTML = '<button type="button" class="pdpa-lk">ความเป็นส่วนตัวและคุกกี้</button>';
+    d.innerHTML = '<button type="button" class="pdpa-lk">การใช้ข้อมูลของท่าน</button>';
     d.firstChild.onclick = function () { build(); show('settings'); };
     ft0.appendChild(d);
   }
