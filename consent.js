@@ -1,7 +1,7 @@
 /* ประกาศความเป็นส่วนตัว (PDPA) + คุกกี้/ที่เก็บข้อมูลในเครื่อง — ใช้ร่วมกันทั้งระบบ อวช. (/) และระบบ FTE (/fte/)
  *
  * หลักการ
- *  1) ผู้ใช้ต้องกดในหน้าต่างประกาศก่อนจึงจะเห็น/ใช้งานระบบ (เนื้อหาถูกซ่อน + inert จนกว่าจะกด)
+ *  1) ผู้ใช้ต้องกดในหน้าต่างประกาศก่อนจึงจะใช้งานระบบ (หน้าเว็บมองเห็นอยู่ด้านหลังแบบมัว แต่กดไม่ได้ + inert จนกว่าจะกด)
  *  2) ทรัพยากรภายนอกที่ไม่จำเป็นต่อการแสดงหน้าประกาศ (ฟอนต์/ไอคอน = data-assets, สถิติ = data-analytics) ไม่โหลดจนกว่าจะกดรับทราบ
  *     สถิติการใช้งานเป็นตัวเลือก ปิดเป็นค่าตั้งต้น และโหลดเฉพาะเมื่อผู้ใช้เปิดเองเท่านั้น
  *  3) ผลการเลือกเก็บในเครื่องคีย์ awc_pdpa (อายุ 1 ปี หรือเมื่อเปลี่ยน VER) และส่งหลักฐานแบบไม่ระบุตัวตนไปบันทึก (consentLog)
@@ -45,118 +45,93 @@
   var rec = rd();
   if (rec) apply(rec);
   else {
-    H.classList.add('pdpa-pend');   // ซ่อนเนื้อหาตั้งแต่ก่อนวาดหน้า กันภาพวูบ
+    H.classList.add('pdpa-pend');   // ทำให้หน้ามัวตั้งแต่ก่อนวาดหน้าต่าง กันภาพวูบ (ยังมองเห็นหน้าเว็บด้านหลัง)
     var ps = D.createElement('style'); ps.id = 'pdpa-pre';
-    ps.textContent = 'html.pdpa-pend body>*:not(#pdpa-root){visibility:hidden!important}html.pdpa-pend{background:#dbe9e9}';
+    ps.textContent = 'html.pdpa-pend::before{content:"";position:fixed;inset:0;z-index:2147482999;background:rgba(18,48,58,.45)}';
     D.head.appendChild(ps);
   }
 
-  /* ---------- สไตล์ (ค่าสีตามโทเค็นของระบบ อวช.: เขียวทีล เรียบ ไม่ไล่สี) ---------- */
+  /* ---------- สไตล์ ---------- */
   var CSS = [
-    '#pdpa-root{--p:#0f766e;--pd:#0b5a54;--ink:#12303a;--mut:#51676f;--line:#d5e3e5;--bg:#f3f8f8;--f:#f59e0b;position:fixed;inset:0;z-index:2147483000;font:15px/1.7 "IBM Plex Sans Thai","Noto Sans Thai","Leelawadee UI","Tahoma",system-ui,sans-serif;color:var(--ink)}',
+    '#pdpa-root{--p:#0f766e;--pd:#0b5a54;--ink:#12303a;--mut:#51676f;--line:#d5e3e5;--bg:#f3f8f8;--f:#f59e0b;position:fixed;inset:0;z-index:2147483000;font:15px/1.65 "IBM Plex Sans Thai","Noto Sans Thai","Leelawadee UI","Tahoma",system-ui,sans-serif;color:var(--ink)}',
     '#pdpa-root[hidden]{display:none}#pdpa-root *{box-sizing:border-box}',
-    '.pdpa-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(18,48,58,.62)}',
-    'html.pdpa-pend .pdpa-ov{background:#dbe9e9}',
-    '.pdpa-card{width:100%;max-width:780px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(18,48,58,.28);outline:0;animation:pdpa-in .18s ease-out}',
-    '@keyframes pdpa-in{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.pdpa-card{animation:none}}',
-    '.pdpa-hd{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}',
-    '.pdpa-hd img{width:48px;height:48px;flex:none;border-radius:50%}',
-    '.pdpa-hd h2{margin:0;font-size:19px;line-height:1.35;font-weight:700}',
-    '.pdpa-hd p{margin:2px 0 0;font-size:13px;color:var(--mut)}',
-    '.pdpa-ver{margin-left:auto;flex:none;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}',
-    '.pdpa-bd{flex:1;min-height:0;overflow:auto;padding:18px 20px;-webkit-overflow-scrolling:touch}',
+    '.pdpa-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(18,48,58,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}',
+    '.pdpa-card{width:100%;max-width:440px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:0 18px 48px rgba(18,48,58,.35);outline:0;animation:pdpa-in .18s ease-out}',
+    '@keyframes pdpa-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.pdpa-card{animation:none}}',
+    '.pdpa-hd{display:flex;align-items:center;gap:12px;padding:18px 20px 4px}',
+    '.pdpa-hd img{width:40px;height:40px;flex:none;border-radius:50%}',
+    '.pdpa-hd h2{margin:0;font-size:18px;line-height:1.35;font-weight:700}',
+    '.pdpa-bd{flex:1;min-height:0;overflow:auto;padding:8px 20px 4px;-webkit-overflow-scrolling:touch}',
     '.pdpa-bd:focus-visible,.pdpa-card :focus-visible{outline:3px solid var(--f);outline-offset:2px}',
-    '.pdpa-bd p{margin:0 0 12px}.pdpa-bd h3{margin:20px 0 8px;font-size:16px;line-height:1.4;font-weight:700}',
-    '.pdpa-sum{margin:0 0 4px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}',
-    '.pdpa-sum div{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:10px 14px}.pdpa-sum div+div{border-top:1px solid var(--line)}',
-    '.pdpa-sum dt{font-weight:700;color:var(--pd)}.pdpa-sum dd{margin:0}',
-    '.pdpa-bd details{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:#fff}',
-    '.pdpa-bd summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:8px 14px;font-weight:600;cursor:pointer;list-style:none}',
-    '.pdpa-bd summary::-webkit-details-marker{display:none}',
-    '.pdpa-bd summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--pd);border-bottom:2px solid var(--pd);transform:rotate(45deg) translateY(-2px);transition:transform .15s}',
-    '.pdpa-bd details[open]>summary::after{transform:rotate(-135deg) translateY(-1px)}',
-    '.pdpa-bd details[open]>summary{border-bottom:1px solid var(--line)}',
-    '.pdpa-dt{padding:12px 14px 4px}.pdpa-dt ul{margin:0 0 10px;padding-left:20px}.pdpa-dt li{margin:2px 0}',
-    '.pdpa-tw{overflow-x:auto;margin:0 0 10px}.pdpa-tw table{width:100%;border-collapse:collapse;font-size:14px}',
-    '.pdpa-tw th,.pdpa-tw td{padding:8px 10px;border:1px solid var(--line);text-align:left;vertical-align:top}.pdpa-tw th{background:var(--bg);font-weight:600;white-space:nowrap}',
-    '.pdpa-tw code,.pdpa-dt code{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}',
-    '.pdpa-ch{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 8px}',
-    '.pdpa-ch b{display:block}.pdpa-ch small{display:block;color:var(--mut);font-size:13.5px;line-height:1.6;margin-top:2px}',
-    '.pdpa-ch details{margin:8px 0 0;border:0}.pdpa-ch summary{min-height:40px;padding:4px 0;font-weight:500;color:var(--pd);justify-content:flex-start}',
-    '.pdpa-ch details>.pdpa-dt{padding:4px 0 0}.pdpa-ch details[open]>summary{border-bottom:0}.pdpa-card [hidden]{display:none!important}',
-    '.pdpa-fix{flex:none;font-size:13px;font-weight:600;color:var(--pd);background:#e6f2f1;border-radius:999px;padding:3px 12px;white-space:nowrap}',
-    '.pdpa-sw{flex:none;display:flex;align-items:center;gap:10px;background:none;border:0;padding:6px 0;cursor:pointer;font-weight:600;color:var(--ink)}',
-    '.pdpa-sw i{position:relative;width:52px;height:30px;border-radius:999px;background:#64748b;transition:background .15s}',
-    '.pdpa-sw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}',
-    '.pdpa-sw[aria-checked="true"] i{background:var(--p)}.pdpa-sw[aria-checked="true"] i::after{transform:translateX(22px)}',
-    '.pdpa-sw span{min-width:2.2em}',
-    '.pdpa-ft{padding:14px 20px;border-top:1px solid var(--line);background:#fff;border-radius:0 0 12px 12px}',
-    '.pdpa-note{margin:0 0 10px;font-size:13px;color:var(--mut);line-height:1.6}',
-    '.pdpa-bt{display:flex;gap:10px;flex-wrap:wrap}.pdpa-bt .sp{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}',
-    '.pdpa-b{min-height:46px;padding:0 18px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;border:2px solid var(--p);background:#fff;color:var(--pd)}',
+    '.pdpa-bd p{margin:0 0 10px}',
+    '.pdpa-tg{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 0;background:none;border:0;font:inherit;font-weight:600;color:var(--pd);cursor:pointer}',
+    '.pdpa-tg::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}',
+    '.pdpa-tg[aria-expanded="true"]::after{transform:rotate(-135deg) translateY(-1px)}',
+    '.pdpa-more{padding:4px 0 8px;font-size:14px;color:var(--ink);border-top:1px solid var(--line);margin-top:2px}',
+    '.pdpa-more h3{margin:14px 0 4px;font-size:14.5px;font-weight:700;color:var(--pd)}',
+    '.pdpa-more ul{margin:0 0 6px;padding-left:20px}.pdpa-more li{margin:3px 0}',
+    '.pdpa-more p{margin:0 0 6px}',
+    '.pdpa-more code{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}',
+    '.pdpa-more details summary{display:inline-block;cursor:pointer;color:var(--pd);min-height:32px;padding:2px 0}',
+    '.pdpa-more small{color:var(--mut)}',
+    '.pdpa-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:8px 0 0;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;cursor:pointer;font:inherit;font-weight:600;color:var(--ink);text-align:left}',
+    '.pdpa-sw i{position:relative;flex:none;width:48px;height:28px;border-radius:999px;background:#64748b;transition:background .15s}',
+    '.pdpa-sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}',
+    '.pdpa-sw[aria-checked="true"] i{background:var(--p)}.pdpa-sw[aria-checked="true"] i::after{transform:translateX(20px)}',
+    '.pdpa-card:not(.set) .only-set,.pdpa-card.set .only-gate,.pdpa-card [hidden]{display:none!important}',
+    '.pdpa-ft{padding:12px 20px 16px;display:flex;flex-direction:column;gap:8px}',
+    '.pdpa-b{min-height:46px;padding:0 18px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;border:2px solid var(--p);background:#fff;color:var(--pd);width:100%}',
     '.pdpa-b:hover{background:#eaf5f4}.pdpa-b.pri{background:var(--p);color:#fff}.pdpa-b.pri:hover{background:var(--pd)}',
-    '.pdpa-b.no{border-color:#94a3b8;color:#334155}.pdpa-b.no:hover{background:#f1f5f9}',
-    '.pdpa-lk2{background:none;border:0;padding:8px 0;font:inherit;font-size:13.5px;color:var(--mut);text-decoration:underline;cursor:pointer}',
-    '.pdpa-dec{padding:28px 24px;text-align:center}.pdpa-dec svg{width:52px;height:52px;color:var(--mut)}.pdpa-dec h2{margin:10px 0 6px;font-size:19px}.pdpa-dec p{max-width:520px;margin:0 auto 16px;color:var(--ink)}',
+    '.pdpa-lk2{align-self:center;background:none;border:0;padding:8px 10px;font:inherit;font-size:13.5px;color:var(--mut);text-decoration:underline;cursor:pointer}',
+    '.pdpa-dec{padding:28px 24px;text-align:center}.pdpa-dec h2{margin:0 0 6px;font-size:18px}.pdpa-dec p{margin:0 auto 16px;color:var(--ink)}',
     '.pdpa-fl{margin-top:6px;font-size:13px}.pdpa-lk{background:none;border:0;padding:8px 4px;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}',
     'html.pdpa-lock{overflow:hidden}',
     '.pdpa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
-    '@media(max-width:600px){.pdpa-ov{padding:0;align-items:flex-end}.pdpa-card{max-height:100vh;max-height:100dvh;border-radius:12px 12px 0 0}.pdpa-hd{padding:12px 14px}.pdpa-hd img{width:40px;height:40px}.pdpa-hd h2{font-size:17px}.pdpa-ver{display:none}.pdpa-bd{padding:14px}',
-    '.pdpa-sum div{grid-template-columns:1fr;gap:2px}.pdpa-ch{flex-direction:column;gap:6px}.pdpa-ft{padding:12px 14px}.pdpa-bt{flex-direction:column}.pdpa-bt .sp{margin:0;flex-direction:column}.pdpa-b{width:100%}.pdpa-bt .no{order:3}}'
+    '@media(max-width:480px){.pdpa-ov{padding:12px}.pdpa-hd{padding:16px 16px 2px}.pdpa-bd{padding:6px 16px 2px}.pdpa-ft{padding:10px 16px 14px}}'
   ].join('');
 
   /* ---------- เนื้อหา ---------- */
   function contactHtml() {
-    var r = '<li>ผู้ควบคุมข้อมูล: ' + ORG + '</li><li>ช่องทางติดต่อ: ติดต่อเจ้าหน้าที่กลุ่มงานทรัพยากรบุคคล โรงพยาบาลสันทราย ได้โดยตรงในเวลาราชการ เพื่อใช้สิทธิตามข้างต้น</li>';
+    var r = '<li>ผู้ควบคุมข้อมูล: ' + ORG + '</li><li>ติดต่อเจ้าหน้าที่กลุ่มงานทรัพยากรบุคคลโดยตรงในเวลาราชการ</li>';
     if (CONTACT.email) r += '<li>อีเมล: <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a></li>';
     if (CONTACT.phone) r += '<li>โทรศัพท์: ' + CONTACT.phone + '</li>';
     return r;
   }
-  var BODY = [
-    '<p id="pdpa-d">ระบบนี้ใช้ข้อมูลส่วนบุคคลของท่านเพื่อรับเอกสาร ติดตามสถานะ และแจ้งผลการประเมินผลงาน (อวช.) ก่อนเข้าใช้งาน โปรดอ่านว่าเราเก็บอะไร ส่งให้ใคร และท่านเลือกอะไรได้บ้าง</p>',
-    '<dl class="pdpa-sum">',
-    '<div><dt>ข้อมูลที่เก็บ</dt><dd>เลขบัตรประชาชน ชื่อ-สกุล ตำแหน่ง หน่วยงาน ชื่อผลงานและไฟล์ที่ท่านแนบ และรหัสผู้ใช้ LINE เมื่อท่านเชื่อมต่อเอง</dd></div>',
-    '<div><dt>ใช้เพื่อ</dt><dd>ยืนยันตัวตน ติดตามและแจ้งสถานะ และดำเนินการตามขั้นตอนการประเมินผลงาน</dd></div>',
-    '<div><dt>ท่านเลือกได้</dt><dd>การเก็บสถิติการใช้งานเป็นตัวเลือก ปิดไว้ตั้งแต่ต้น และเปลี่ยนใจได้ทุกเมื่อที่ท้ายหน้า</dd></div>',
-    '</dl>',
-    '<h3>อ่านรายละเอียด</h3>',
-    '<details><summary>ข้อมูลที่เราเก็บและเหตุผล</summary><div class="pdpa-dt"><div class="pdpa-tw"><table><thead><tr><th>ข้อมูล</th><th>ใช้เพื่อ</th><th>ฐานในการใช้ข้อมูล</th></tr></thead><tbody>',
-    '<tr><td>เลขบัตรประชาชน</td><td>ยืนยันตัวตนและค้นหารายการของท่านเมื่อติดตามสถานะ</td><td>ภารกิจของรัฐ</td></tr>',
-    '<tr><td>ชื่อ-สกุล ตำแหน่ง หน่วยงาน ข้อมูลติดต่อ</td><td>ระบุผู้ยื่นและติดต่อกลับ</td><td>ภารกิจของรัฐ</td></tr>',
-    '<tr><td>ชื่อผลงานและไฟล์เอกสารที่แนบ</td><td>พิจารณาผลงานตามขั้นตอนการประเมิน</td><td>ภารกิจของรัฐ</td></tr>',
-    '<tr><td>รหัสผู้ใช้ LINE</td><td>ส่งการแจ้งเตือนสถานะทาง LINE เฉพาะผู้ที่เชื่อมต่อ</td><td>ความยินยอมของท่านเมื่อเชื่อมต่อ ยกเลิกได้โดยพิมพ์ “ยกเลิกการผูก” ในแชท</td></tr>',
-    '<tr><td>บันทึกการใช้งาน (เวลา การดำเนินการ)</td><td>รักษาความปลอดภัยและตรวจสอบย้อนหลัง</td><td>ภารกิจของรัฐ</td></tr>',
-    '</tbody></table></div></div></details>',
-    '<details><summary>ผู้ที่ได้รับข้อมูลของท่าน</summary><div class="pdpa-dt"><ul>',
-    '<li><b>Google</b> (Sheets, Drive, Apps Script) เป็นฐานข้อมูลและที่เก็บไฟล์เอกสาร</li>',
-    '<li><b>Vercel</b> เป็นที่โฮสต์เว็บและส่งต่อคำขอไปยังระบบหลังบ้าน</li>',
-    '<li><b>LINE</b> เฉพาะผู้ที่เชื่อมต่อ เพื่อส่งข้อความแจ้งเตือน</li>',
-    '<li><b>Google Fonts และ jsDelivr</b> ส่งฟอนต์และไอคอน ผู้ให้บริการจะเห็นที่อยู่ IP ของท่าน โหลดหลังจากท่านกดรับทราบเท่านั้น</li>',
-    '<li><b>SAND Tools</b> เก็บสถิติการใช้งาน เฉพาะเมื่อท่านเปิดตัวเลือกด้านล่าง</li>',
-    '</ul><p>ผู้ให้บริการบางรายตั้งอยู่นอกประเทศไทย ข้อมูลอาจถูกส่งไปประมวลผลในต่างประเทศ เจ้าหน้าที่ที่ได้รับมอบหมายเท่านั้นที่เข้าถึงข้อมูลผู้ยื่นผ่านการเข้าสู่ระบบ</p></div></details>',
-    '<details><summary>ระยะเวลาเก็บและความปลอดภัย</summary><div class="pdpa-dt"><ul>',
-    '<li>เก็บเท่าที่จำเป็นต่อกระบวนการประเมินผลงาน และตามระเบียบการเก็บเอกสารของทางราชการ</li>',
-    '<li>การเชื่อมต่อทั้งหมดเข้ารหัสด้วย HTTPS ข้อมูลผู้ยื่นไม่ถูกเก็บไว้ในแคชของเบราว์เซอร์</li>',
-    '<li>ผลการเลือกในประกาศนี้เก็บในเครื่องของท่าน 1 ปี แล้วระบบจะถามใหม่ และบันทึกหลักฐานแบบไม่ระบุตัวตน (รหัสสุ่ม เวลา เวอร์ชันประกาศ ตัวเลือก) ไว้ที่ระบบ เพื่อแสดงว่าได้แจ้งท่านแล้ว</li>',
-    '</ul></div></details>',
-    '<details><summary>สิทธิของท่านและช่องทางติดต่อ</summary><div class="pdpa-dt"><p>ท่านมีสิทธิขอเข้าถึงและรับสำเนาข้อมูล ขอให้แก้ไขให้ถูกต้อง ขอให้ลบหรือระงับการใช้ คัดค้านการประมวลผล ถอนความยินยอมที่เคยให้ไว้ และร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล</p>',
-    '<p>ติดต่อผู้ควบคุมข้อมูล:</p><ul>' + contactHtml() + '</ul></div></details>',
-    '<h3 id="pdpa-ck">การเก็บข้อมูลในอุปกรณ์ของท่าน</h3>',
-    '<div class="pdpa-ch"><div><b>ที่จำเป็นต่อการทำงาน</b><small>ทำให้ล็อกอิน จำค่าตั้งค่า และเปิดหน้าเว็บได้ ปิดไม่ได้เพราะระบบจะใช้งานไม่ได้</small>',
-    '<details><summary>ดูรายการ</summary><div class="pdpa-dt"><ul>',
+  var INTRO = '<p id="pdpa-d">ระบบนี้ใช้เลขบัตรประชาชน ชื่อ ตำแหน่ง และเอกสารที่ท่านแนบ เพื่อรับเรื่องและแจ้งสถานะการประเมินผลงาน (อวช.) เท่านั้น</p>' +
+    '<p>“ยอมรับทั้งหมด” รวมการเก็บสถิติการใช้งาน ซึ่งไม่บังคับ หากไม่ต้องการ เลือก “เฉพาะที่จำเป็น” ได้</p>';
+  var MORE = [
+    '<h3>ข้อมูลที่เก็บและใช้เพื่ออะไร</h3><ul>',
+    '<li>เลขบัตรประชาชน ชื่อ-สกุล ตำแหน่ง หน่วยงาน ข้อมูลติดต่อ: ยืนยันตัวตน ระบุผู้ยื่น และติดต่อกลับ (ภารกิจของรัฐ)</li>',
+    '<li>ชื่อผลงานและไฟล์ที่แนบ: พิจารณาผลงานตามขั้นตอนการประเมิน (ภารกิจของรัฐ)</li>',
+    '<li>รหัสผู้ใช้ LINE: ส่งแจ้งเตือนสถานะ เฉพาะผู้ที่เชื่อมต่อเอง (ความยินยอมของท่าน) ยกเลิกได้โดยพิมพ์ “ยกเลิกการผูก” ในแชท</li>',
+    '<li>บันทึกการใช้งาน (เวลา การดำเนินการ): รักษาความปลอดภัยและตรวจสอบย้อนหลัง (ภารกิจของรัฐ)</li></ul>',
+    '<h3>ผู้ที่ได้รับข้อมูล</h3><ul>',
+    '<li><b>Google</b> (Sheets, Drive, Apps Script): ฐานข้อมูลและที่เก็บไฟล์</li>',
+    '<li><b>Vercel</b>: โฮสต์เว็บและส่งต่อคำขอไประบบหลังบ้าน</li>',
+    '<li><b>LINE</b>: เฉพาะผู้ที่เชื่อมต่อ เพื่อส่งข้อความแจ้งเตือน</li>',
+    '<li><b>Google Fonts และ jsDelivr</b>: ส่งฟอนต์และไอคอน ผู้ให้บริการจะเห็น IP ของท่าน โหลดหลังกดตอบรับเท่านั้น</li>',
+    '<li><b>SAND Tools</b>: นับจำนวนผู้เข้าใช้และจุดที่ระบบขัดข้อง เฉพาะเมื่อท่านยอมรับสถิติ</li></ul>',
+    '<p>ผู้ให้บริการบางรายอยู่นอกประเทศไทย ข้อมูลอาจถูกประมวลผลในต่างประเทศ เจ้าหน้าที่ที่ได้รับมอบหมายเท่านั้นที่เข้าถึงข้อมูลผู้ยื่นผ่านการเข้าสู่ระบบ</p>',
+    '<h3>ระยะเวลาเก็บและความปลอดภัย</h3><ul>',
+    '<li>เก็บเท่าที่จำเป็นต่อการประเมินผลงาน และตามระเบียบการเก็บเอกสารของทางราชการ</li>',
+    '<li>การเชื่อมต่อเข้ารหัสด้วย HTTPS และข้อมูลผู้ยื่นไม่ถูกเก็บในแคชของเบราว์เซอร์</li></ul>',
+    '<h3>สิ่งที่เก็บในอุปกรณ์ของท่าน</h3>',
+    '<p>มีเฉพาะที่จำเป็นต่อการทำงาน เช่น ผลการเลือกนี้ (เก็บ 1 ปี แล้วถามใหม่) โทเค็นเข้าสู่ระบบของเจ้าหน้าที่ และค่าตั้งค่าเพื่อให้หน้าเปิดเร็ว ระบบยังส่งหลักฐานแบบไม่ระบุตัวตน (รหัสสุ่ม เวลา เวอร์ชันประกาศ ตัวเลือก) ไปบันทึกเพื่อแสดงว่าได้แจ้งท่านแล้ว</p>',
+    '<details><summary>ดูรายการ</summary><ul>',
     '<li><code>awc_pdpa</code> ผลการเลือกในประกาศนี้</li>',
     '<li><code>awc_tk</code> โทเค็นเข้าสู่ระบบ เฉพาะเจ้าหน้าที่ที่ล็อกอิน</li>',
-    '<li><code>awc_cfg</code> ค่าตั้งค่าระบบ (ขั้นตอนและชื่อหน่วยงาน) เพื่อเปิดหน้าได้เร็ว</li>',
-    '<li><code>awc_fv</code> <code>awc_mn</code> <code>awc_notes</code> <code>awc_lt_uid</code> ความชอบส่วนตัว เช่น คำถามที่ให้คะแนนแล้ว หน้าคู่มือที่อ่านค้าง ข้อความสำเร็จรูปที่เจ้าหน้าที่บันทึกไว้</li>',
+    '<li><code>awc_cfg</code> ค่าตั้งค่าระบบ (ขั้นตอนและชื่อหน่วยงาน)</li>',
+    '<li><code>awc_fv</code> <code>awc_mn</code> <code>awc_notes</code> <code>awc_lt_uid</code> ความชอบส่วนตัว เช่น คำถามที่ให้คะแนนแล้ว หน้าคู่มือที่อ่านค้าง ข้อความสำเร็จรูปของเจ้าหน้าที่</li>',
     '<li><code>spk</code> <code>dcl</code> <code>dcg-*</code> ค่าชั่วคราว หายเมื่อปิดแท็บ</li>',
-    '<li>แคชไฟล์หน้าเว็บ (service worker) ไม่มีข้อมูลผู้ยื่น</li>',
-    '</ul></div></details></div><span class="pdpa-fix">เปิดเสมอ</span></div>',
-    '<div class="pdpa-ch"><div><b id="pdpa-an">สถิติการใช้งาน (ไม่บังคับ)</b><small>นับจำนวนผู้เข้าใช้และจุดที่ระบบขัดข้อง ผ่านบริการ SAND Tools (sandtools.vercel.app) ปิดไว้จนกว่าท่านจะเปิดเอง</small></div>',
-    '<button type="button" class="pdpa-sw" role="switch" aria-checked="false" data-act="sw" aria-labelledby="pdpa-an"><i></i><span>ปิด</span></button></div>'
+    '<li>แคชไฟล์หน้าเว็บ (service worker) ไม่มีข้อมูลผู้ยื่น</li></ul></details>',
+    '<h3>สิทธิของท่าน</h3>',
+    '<p>ขอเข้าถึงและรับสำเนาข้อมูล ขอให้แก้ไข ลบหรือระงับการใช้ คัดค้านการประมวลผล ถอนความยินยอม และร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล</p><ul>' + contactHtml() + '</ul>',
+    '<p><small>ประกาศฉบับ ' + VERTXT + '</small></p>',
+    '<div class="only-set"><h3>สถิติการใช้งาน</h3><p>นับจำนวนผู้เข้าใช้และจุดที่ระบบขัดข้อง ผ่าน SAND Tools ปิดไว้จนกว่าท่านจะเปิดเอง</p>',
+    '<button type="button" class="pdpa-sw" role="switch" aria-checked="false" data-act="sw" aria-labelledby="pdpa-an"><span id="pdpa-an">เก็บสถิติการใช้งาน (ไม่บังคับ)</span><span class="pdpa-sw-s"><span class="pdpa-sr" id="pdpa-sv">ปิด</span><i></i></span></button></div>'
   ].join('');
 
-  var DECLINED = '<div class="pdpa-dec" hidden id="pdpa-dec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 9l6 6M15 9l-6 6"/></svg>' +
-    '<h2 tabindex="-1" id="pdpa-dt">ยังไม่สามารถใช้ระบบออนไลน์ได้</h2><p>ระบบต้องใช้ข้อมูลตามที่ระบุในประกาศจึงจะทำงานได้ ท่านยังติดต่อยื่นเอกสารและสอบถามสถานะได้โดยตรงที่ ' + ORG + '</p>' +
+  var DECLINED = '<div class="pdpa-dec" hidden id="pdpa-dec"><h2 tabindex="-1" id="pdpa-dt">ยังใช้ระบบออนไลน์ไม่ได้</h2><p>ระบบต้องใช้ข้อมูลตามที่ระบุจึงจะทำงานได้ ท่านยังติดต่อยื่นเอกสารและสอบถามสถานะได้โดยตรงที่ ' + ORG + '</p>' +
     '<button type="button" class="pdpa-b pri" data-act="back">กลับไปอ่านประกาศ</button></div>';
 
   /* ---------- หน้าต่าง ---------- */
@@ -166,8 +141,10 @@
     var s = D.createElement('style'); s.id = 'pdpa-css'; s.textContent = CSS; D.head.appendChild(s);
     root = D.createElement('div'); root.id = 'pdpa-root'; root.hidden = true;
     root.innerHTML = '<div class="pdpa-ov"><section class="pdpa-card" role="dialog" aria-modal="true" aria-labelledby="pdpa-t" aria-describedby="pdpa-d" tabindex="-1">' +
-      '<div class="pdpa-hd"><img src="' + LOGO + '" alt="" width="48" height="48"><div><h2 id="pdpa-t">ประกาศความเป็นส่วนตัวและการใช้คุกกี้</h2><p>' + ORG + '</p></div><span class="pdpa-ver">ฉบับ ' + VERTXT + '</span></div>' +
-      '<div class="pdpa-bd" id="pdpa-bd" tabindex="0">' + BODY + '</div>' + DECLINED + '<div class="pdpa-ft" id="pdpa-ft"></div></section></div><div class="pdpa-sr" role="status" aria-live="polite" id="pdpa-live"></div>';
+      '<div class="pdpa-hd"><img src="' + LOGO + '" alt="" width="40" height="40"><h2 id="pdpa-t">ความเป็นส่วนตัวและคุกกี้</h2></div>' +
+      '<div class="pdpa-bd" id="pdpa-bd" tabindex="0">' + INTRO +
+      '<button type="button" class="pdpa-tg only-gate" data-act="more" aria-expanded="false" aria-controls="pdpa-more">ดูรายละเอียด</button>' +
+      '<div class="pdpa-more" id="pdpa-more" hidden>' + MORE + '</div></div>' + DECLINED + '<div class="pdpa-ft" id="pdpa-ft"></div></section></div><div class="pdpa-sr" role="status" aria-live="polite" id="pdpa-live"></div>';
     D.body.appendChild(root);
     card = root.querySelector('.pdpa-card'); bd = root.querySelector('#pdpa-bd'); ft = root.querySelector('#pdpa-ft'); live = root.querySelector('#pdpa-live');
     root.addEventListener('click', onClick); root.addEventListener('keydown', onKey);
@@ -181,21 +158,25 @@
       H.classList.remove('pdpa-lock');
     }
   }
-  function paintSw() { var b = root.querySelector('.pdpa-sw'); b.setAttribute('aria-checked', on ? 'true' : 'false'); b.lastChild.textContent = on ? 'เปิด' : 'ปิด'; var m = ft.querySelector('[data-act="ok"]'); if (m) m.textContent = mode === 'settings' ? 'บันทึกการเลือก' : (on ? 'รับทราบ พร้อมสถิติการใช้งาน' : 'รับทราบ ใช้เฉพาะที่จำเป็น'); }
+  function paintSw() { var b = root.querySelector('.pdpa-sw'); b.setAttribute('aria-checked', on ? 'true' : 'false'); root.querySelector('#pdpa-sv').textContent = on ? 'เปิด' : 'ปิด'; }
+  function expand(v) {
+    var m = root.querySelector('#pdpa-more'), t = root.querySelector('.pdpa-tg');
+    m.hidden = !v; t.setAttribute('aria-expanded', v ? 'true' : 'false'); t.textContent = v ? 'ซ่อนรายละเอียด' : 'ดูรายละเอียด';
+  }
   function paintFt() {
+    card.classList.toggle('set', mode === 'settings');
     if (mode === 'gate') {
-      ft.innerHTML = '<p class="pdpa-note">การกดปุ่มรับทราบถือว่าท่านได้อ่านประกาศฉบับนี้แล้ว ส่วนสถิติการใช้งานจะเปิดเมื่อท่านเลือกเท่านั้น</p>' +
-        '<div class="pdpa-bt"><button type="button" class="pdpa-b no" data-act="decline">ไม่ยอมรับ</button><div class="sp"><button type="button" class="pdpa-b pri" data-act="ok"></button><button type="button" class="pdpa-b" data-act="all">ยอมรับทั้งหมด</button></div></div>';
+      ft.innerHTML = '<button type="button" class="pdpa-b pri" data-act="all">ยอมรับทั้งหมด</button><button type="button" class="pdpa-b" data-act="min">เฉพาะที่จำเป็น</button><button type="button" class="pdpa-lk2" data-act="decline">ไม่ยอมรับ</button>';
     } else {
-      ft.innerHTML = '<div class="pdpa-bt"><button type="button" class="pdpa-lk2" data-act="wipe">ล้างข้อมูลที่เก็บในเครื่องนี้</button><div class="sp"><button type="button" class="pdpa-b" data-act="close">ปิด</button><button type="button" class="pdpa-b pri" data-act="ok"></button></div></div>';
+      ft.innerHTML = '<button type="button" class="pdpa-b pri" data-act="ok">บันทึกการเลือก</button><button type="button" class="pdpa-b" data-act="close">ปิด</button><button type="button" class="pdpa-lk2" data-act="wipe">ล้างข้อมูลที่เก็บในเครื่องนี้</button>';
     }
     paintSw();
   }
   function show(m, keepOn) {
     build(); mode = m; if (!keepOn) on = (m === 'settings' && rec && rec.a) ? 1 : 0;
     if (m === 'settings') prev = D.activeElement;
-    root.hidden = false; card.querySelector('.pdpa-hd').hidden = false; bd.hidden = false; ft.hidden = false; root.querySelector('#pdpa-dec').hidden = true;
-    lock(true); paintFt(); bd.scrollTop = 0; card.focus();
+    root.hidden = false; H.classList.remove('pdpa-pend'); card.querySelector('.pdpa-hd').hidden = false; bd.hidden = false; ft.hidden = false; root.querySelector('#pdpa-dec').hidden = true;
+    lock(true); paintFt(); expand(m === 'settings'); bd.scrollTop = 0; card.focus();
   }
   function hide() { lock(false); root.hidden = true; H.classList.remove('pdpa-pend'); if (prev && prev.focus) { try { prev.focus(); } catch (e) {} } prev = null; }
   function say(t) { if (live) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30); } }
@@ -218,6 +199,8 @@
     if (a === 'sw') { on = on ? 0 : 1; paintSw(); }
     else if (a === 'ok') save();
     else if (a === 'all') { on = 1; save(); }
+    else if (a === 'min') { on = 0; save(); }
+    else if (a === 'more') { expand(root.querySelector('#pdpa-more').hidden); }
     else if (a === 'close') hide();
     else if (a === 'decline') { card.querySelector('.pdpa-hd').hidden = true; bd.hidden = true; ft.hidden = true; var d = root.querySelector('#pdpa-dec'); d.hidden = false; card.focus(); root.querySelector('#pdpa-dt').focus(); say('ยังไม่สามารถใช้ระบบออนไลน์ได้'); }
     else if (a === 'back') show('gate', true);
