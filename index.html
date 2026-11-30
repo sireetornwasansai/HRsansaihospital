@@ -748,40 +748,54 @@ table{min-width:0}
 .lg-b .legend{gap:10px}
 .legend .lt-h{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--pri-d)}
 @media(prefers-reduced-motion:reduce){.lgd>summary::after,.lg>summary::after{transition:none}}
-/* ===== ความหมายของสถานะ: แท็บแยกเส้นทาง/ระดับ + timeline ประมาณการ ===== */
-.lgt{display:flex;gap:8px;overflow-x:auto;padding:14px 20px 4px;scrollbar-width:thin}
-.lgt-tab{flex:0 0 auto;min-width:168px;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 13px;cursor:pointer;display:grid;gap:1px}
-.lgt-tab b{font-size:15px}.lgt-tab span{font-size:13px;color:var(--mut)}
-.lgt-tab:hover{border-color:var(--pri)}
-.lgt-tab.on{border-color:var(--pri);background:#e3f1f0;box-shadow:0 0 0 1.5px var(--pri) inset}
+/* ===== ความหมายของสถานะ: แท็บแยกเส้นทาง/ระดับ + timeline ประมาณการ (v6: จัดการ์ดใหม่ ไม่ทับกัน) ===== */
+.lgd *{box-sizing:border-box}
+.lgt{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:16px 20px 6px}
+.lgt-tab{text-align:left;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;display:grid;gap:2px;align-content:start;min-width:0;transition:border-color .15s,background .15s,box-shadow .15s}
+.lgt-tab b{font-size:15px;line-height:1.35}.lgt-tab span{font-size:13px;color:var(--mut);line-height:1.4}
+.lgt-tab:hover{border-color:var(--pri);background:#f6fbfa}
+.lgt-tab.on{border-color:var(--pri);background:#e3f1f0;box-shadow:0 0 0 1.5px var(--pri) inset}.lgt-tab.on b{color:var(--pri-d)}
 .lgt-tab:focus-visible{outline:3px solid #0f766e66;outline-offset:2px}
-.lgp{padding:6px 20px 20px}
-.lg-hero{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
-.lg-who{font-size:14px;color:var(--mut)}
-.lg-tot{font-size:26px;font-weight:700;color:var(--pri-d);line-height:1.3}.lg-tot small{font-size:14px;font-weight:400;color:var(--mut)}
-.lg-bar{display:flex;height:12px;border-radius:7px;overflow:hidden;margin:10px 0 8px;background:var(--line)}.lg-bar i{display:block;height:100%}
-.lg-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
-.lg-leg em{font-style:normal;display:inline-flex;align-items:center;gap:6px}.lg-leg em:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--lc)}
-.lg-est{background:var(--warnb);color:var(--warn);border-radius:10px;padding:10px 13px;font-size:14px;margin:0 0 6px}
-.lv-hos,.lv-ret,.lv-cmd{--lc:#0f766e;background:var(--lc)}.lv-act{--lc:#a21caf;background:var(--lc)}.lv-pho{--lc:#6d28d9;background:var(--lc)}.lv-gov{--lc:#4338ca;background:var(--lc)}.lv-zone{--lc:#0369a1;background:var(--lc)}.lv-cxl{--lc:#475569;background:var(--lc)}
-.lg-leg em,.lgo{background:none}
-.lgo{margin:20px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-weight:700;font-size:16px;color:var(--lc)}
-.lgo:before{content:"";width:12px;height:12px;border-radius:4px;background:var(--lc);align-self:center}
-.lgo small{font-weight:400;font-size:13px;color:var(--mut)}
-.lgl{list-style:none;margin:0 0 4px;padding:0 0 0 20px;border-left:3px solid var(--lc)}
-.lgs{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;display:grid;gap:6px}
-.lgs:before{content:"";position:absolute;left:-30px;top:15px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--lc)}
-.lgs.opt{border-style:dashed;background:var(--bg)}.lgs.opt:before{border-style:dashed}
-.lgs.dl{border-color:#f59e0b}
-.lgs.here{box-shadow:0 0 0 2px var(--pri)}.lgs.here:before{background:var(--pri)}
-.lgs-d{font-size:15px}.lgs-x{font-size:13px;color:var(--warn)}
-.lgs-m{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
-.lgs-m span{border:1px solid var(--line);border-radius:999px;padding:1px 10px;background:var(--bg)}
-.lgs-m .dd{background:var(--lc);border-color:var(--lc);color:#fff;font-weight:600}
-.lgs-m .bg{background:var(--warnb);border-color:transparent;color:var(--warn)}
-.lgs-m .hr{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
-.lg-end{text-align:center;font-weight:700;color:var(--pri-d);margin:10px 0 0}
-@media(max-width:560px){.lgt{padding:12px 14px 4px}.lgp{padding:6px 14px 16px}.lgt-tab{min-width:150px}.lgl{padding-left:16px}.lgs:before{left:-26px}.lg-tot{font-size:22px}}
+.lgp{padding:8px 20px 22px}
+.lg-hero{background:linear-gradient(180deg,#f7fbfb,#eef6f5);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0 12px}
+.lg-who{font-size:14px;color:var(--mut);line-height:1.5}
+.lg-tot{font-size:26px;font-weight:700;color:var(--pri-d);line-height:1.35;margin-top:2px}.lg-tot small{display:block;font-size:13px;font-weight:400;color:var(--mut);line-height:1.5}
+.lg-bar{display:flex;height:12px;border-radius:7px;overflow:hidden;margin:12px 0 10px;background:var(--line);gap:2px}.lg-bar i{display:block;height:100%;min-width:3px}
+.lg-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut)}
+.lg-leg em{font-style:normal;display:inline-flex;align-items:center;gap:6px;background:none}.lg-leg em:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--lc);flex:none}
+.lg-est{display:flex;gap:10px;align-items:flex-start;background:var(--warnb);color:var(--warn);border-radius:12px;padding:11px 14px;font-size:14px;line-height:1.6;margin:0 0 4px}
+.lg-est>i{font-size:20px;flex:none;margin-top:2px}.lg-est>div{min-width:0}
+.lv-hos,.lv-ret,.lv-cmd{--lc:#0f766e}.lv-act{--lc:#a21caf}.lv-pho{--lc:#6d28d9}.lv-gov{--lc:#4338ca}.lv-zone{--lc:#0369a1}.lv-cxl{--lc:#475569}
+.lg-bar i.lv-hos,.lg-bar i.lv-ret,.lg-bar i.lv-cmd,.lg-bar i.lv-act,.lg-bar i.lv-pho,.lg-bar i.lv-gov,.lg-bar i.lv-zone,.lg-bar i.lv-cxl{background:var(--lc)}
+.lgo{margin:22px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:9px 14px;border-radius:12px;background:#f3f8f8;border-left:5px solid var(--lc);font-weight:700;font-size:16px;line-height:1.4;color:var(--lc)}
+.lgo small{margin-left:auto;font-weight:600;font-size:13px;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 12px}
+.lgl{list-style:none;margin:0 0 6px 8px;padding:2px 0 0 26px;border-left:3px solid var(--lc);background:none}
+.lgs{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;display:block;box-shadow:0 1px 2px #0b5a540d}
+.lgs:last-child{margin-bottom:4px}
+.lgs:before{content:"";position:absolute;left:-36.5px;top:20px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--lc)}
+.lgs.opt{border-style:dashed;background:#fafcfc}.lgs.opt:before{border-style:dashed}
+.lgs.lgs-dl{border-color:#f59e0b;background:#fffdf8}
+.lgs.here{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}.lgs.here:before{background:var(--pri)}
+.lgs-h{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.lgs-ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;background:var(--tb,#e3f1f0);color:var(--t,#0b5a54)}
+.lgs-ic.tone-sky,.lgs-ic.tone-cyan,.lgs-ic.tone-violet,.lgs-ic.tone-indigo,.lgs-ic.tone-teal,.lgs-ic.tone-fuchsia,.lgs-ic.tone-blue{--t:#0b5a54;--tb:#e3f1f0}
+.lgs-t{flex:1 1 200px;min-width:0;font-weight:700;font-size:15.5px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere;padding-top:1px}
+.lgs-t .who,.lgs-t .who.in{display:inline;font-weight:700}
+.lgs-t .who.in .nbw:first-child{margin-left:0}
+.lgs-t .lbl-sub,.lgs-t .lbl-sub.in{display:block;white-space:normal;font-weight:500;font-size:13.5px;opacity:1;color:var(--mut);margin-top:1px}
+.lgs-t .who-low,.lgs-t .who-low.in{display:inline;font-weight:700;opacity:1;font-size:1em;margin-left:.3em}
+.lgs-days{flex:none;align-self:flex-start;white-space:nowrap;background:var(--lc);color:#fff;font-weight:700;font-size:13px;line-height:1.5;border-radius:999px;padding:2px 12px;margin-top:3px}
+.lgs-days.no{background:#eef2f4;color:var(--gray);font-weight:600}
+.lgs.lgs-dl .lgs-days{background:#d97706}
+.lgs-d{margin:8px 0 0 48px;font-size:14.5px;line-height:1.65;color:#2a444d;overflow-wrap:anywhere}
+.lgs-x{margin:8px 0 0 48px;font-size:13px;line-height:1.55;color:var(--warn);background:var(--warnb);border-radius:8px;padding:6px 10px}
+.lgs-f{margin:10px 0 0 48px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;line-height:1.5}
+.lgs-o{display:inline-flex;align-items:flex-start;gap:6px;color:var(--mut);min-width:0;max-width:100%}.lgs-o i{flex:none;font-size:16px;margin-top:2px;color:var(--pri)}.lgs-o b{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.lgs-f .bg{background:var(--warnb);color:var(--warn);border-radius:999px;padding:1px 10px;font-weight:500}
+.lgs-f .hr{background:var(--pri);color:#fff;border-radius:999px;padding:1px 11px;font-weight:700}
+.lg-end{text-align:center;font-weight:700;color:var(--pri-d);margin:12px 0 0}
+@media(max-width:720px){.lgt{display:flex;overflow-x:auto;padding:14px 14px 6px;scrollbar-width:thin}.lgt-tab{flex:0 0 auto;min-width:170px}}
+@media(max-width:560px){.lgp{padding:6px 14px 18px}.lg-tot{font-size:22px}.lgl{margin-left:6px;padding-left:20px}.lgs{padding:11px 12px}.lgs:before{left:-30.5px}.lgs-d,.lgs-x,.lgs-f{margin-left:0}.lgs-h{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px 10px}.lgs-days{grid-column:1/-1;justify-self:start;margin:0}.lgo small{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.lgt-tab{transition:none}}
 </style>
 </head>
@@ -1528,6 +1542,9 @@ const legendStages=its=>{const tr=new Set((its||[]).map(i=>tierOf(i.track))),cur
 const legendHtml=its=>legendStages(its).map(s=>`<li>${chip(s.k)}<span class="t">${esc(s.h||'')}</span></li>`).join('');
 /* ความหมายของสถานะ: แท็บแยกตามเส้นทาง/ระดับตำแหน่ง → เส้นเวลา (timeline) แยกตามหน่วยงาน พร้อมประมาณการระยะเวลา
  * ข้อมูลทั้งหมดอ่านจาก CFG.stages (เกณฑ์วัน sla ใน Code.gs) — แก้ที่ Code.gs แล้วหน้านี้เปลี่ยนตามเอง */
+/* ชื่อผู้รับผิดชอบที่แสดงบนหน้าเว็บ (ปรับคำโดยไม่ต้องแก้ Code.gs) */
+const OWNER_FIX={'ผู้อำนวยการโรงพยาบาลสันทราย':'สำนักงานอำนวยการโรงพยาบาล','นายแพทย์สาธารณสุขจังหวัด':'สาธารณสุขจังหวัด'};
+const ownerFix=c=>{try{(c.stages||[]).forEach(x=>{if(x&&OWNER_FIX[x.o])x.o=OWNER_FIX[x.o]})}catch(e){}return c};
 const LG_TABS=[
  {id:'b1',book:1,t:'เล่ม 1 : ประเมินบุคคล',s:'ทุกระดับตำแหน่ง',who:'ใช้กับผู้ยื่นทุกระดับตำแหน่ง'},
  {id:'bg',book:1.5,t:'คำสั่งรักษาการ',s:'เฉพาะชำนาญการ → ชำนาญการพิเศษ',who:'เฉพาะเส้นทางชำนาญการ → ชำนาญการพิเศษ — คั่นระหว่างเล่ม 1 และเล่ม 2'},
@@ -1549,13 +1566,16 @@ function lgPanel(id,its){
  let h=`<div class="lg-hero"><div class="lg-who">${esc(tb.who)}</div>`;
  if(tot)h+=`<div class="lg-tot">ประมาณ ${tot} วัน <small>(รวมเกณฑ์สูงสุดแต่ละขั้นตอน ไม่รวมรอบแก้ไข)</small></div><div class="lg-bar">${Object.keys(by).map(l=>`<i class="lv-${l}" style="width:${by[l]/tot*100}%" title="${esc(LVN[l]||l)} ${by[l]} วัน"></i>`).join('')}</div><div class="lg-leg">${Object.keys(by).map(l=>`<em class="lv-${l}">${esc(LVN[l]||l)} ${by[l]} วัน</em>`).join('')}</div>`;
  else h+='<div class="lg-tot" style="font-size:17px">เส้นทางนี้ไม่มีเกณฑ์เวลาดำเนินการรวม — ดูกำหนดเวลาในแต่ละขั้นตอนด้านล่าง</div>';
- h+=`</div><div class="lg-est"><b>เป็นเพียงการประมาณการ ระยะเวลาไม่แน่นอน</b> — ตัวเลขคือเกณฑ์สูงสุดที่ถือว่าปกติของแต่ละขั้นตอน ไม่ใช่ระยะเวลาที่รับประกัน เวลาจริงขึ้นกับหน่วยงาน คิวลงนาม รอบประชุม และการแก้ไขเอกสาร นับจากวันที่เข้าสู่ขั้นตอนนั้น (ไม่ใช่วันที่ยื่น)${hasVar?' ขั้นตอนที่มีคำว่า “ผันแปรมาก” อาจนานกว่านี้ได้':''}${hasOpt?' ขั้นตอนเส้นประเกิดเฉพาะเมื่อมีการแก้ไข และวนซ้ำได้หลายรอบ':''}</div>`;
+ h+=`</div><div class="lg-est"><i class="ph-bold ph-info"></i><div><b>เป็นเพียงการประมาณการ ระยะเวลาไม่แน่นอน</b> — ตัวเลขคือเกณฑ์สูงสุดที่ถือว่าปกติของแต่ละขั้นตอน ไม่ใช่ระยะเวลาที่รับประกัน เวลาจริงขึ้นกับหน่วยงาน คิวลงนาม รอบประชุม และการแก้ไขเอกสาร นับจากวันที่เข้าสู่ขั้นตอนนั้น (ไม่ใช่วันที่ยื่น)${hasVar?' ขั้นตอนที่มีคำว่า “ผันแปรมาก” อาจนานกว่านี้ได้':''}${hasOpt?' ขั้นตอนเส้นประเกิดเฉพาะเมื่อมีการแก้ไข และวนซ้ำได้หลายรอบ':''}</div></div>`;
  let last='',open=false;
  L.forEach(s=>{
-  if(s.lvl!==last){if(open)h+='</ol>';last=s.lvl;open=true;const lo=C.filter(x=>x.lvl===s.lvl).reduce((a,x)=>a+x.sla,0);h+=`<div class="lgo lv-${s.lvl}">${esc(LVN[s.lvl]||s.lvl)}${lo?`<small>ใช้เวลารวมประมาณ ${lo} วัน</small>`:''}</div><ol class="lgl lv-${s.lvl}">`}
+  if(s.lvl!==last){if(open)h+='</ol>';last=s.lvl;open=true;const lo=C.filter(x=>x.lvl===s.lvl).reduce((a,x)=>a+x.sla,0);h+=`<div class="lgo lv-${s.lvl}">${esc(LVN[s.lvl]||s.lvl)}${lo?`<small>รวมประมาณ ${lo} วัน</small>`:''}</div><ol class="lgl lv-${s.lvl}">`}
   const d=(s.hb&&gate)?s.hb:s.h,rg=(s.rngb&&gate)?s.rngb:s.rng,dl=lgDl(s),o=opt(s),v=s.sla>=90&&!o&&!dl;
   const days=dl?`<span class="dd">กำหนด ${s.sla} วัน</span>`:s.sla?`<span class="dd">ไม่เกิน ${s.sla} วัน${v?' · ผันแปรมาก':''}</span>`:'<span>ไม่นับเวลา</span>';
-  h+=`<li class="lgs${o?' opt':''}${dl?' dl':''}${cur.has(s.k)?' here':''}">${chip(s.k,1)}<div class="lgs-d">${esc(d||'')}</div>${(!its||!its.length)&&s.hb&&s.rngb?`<div class="lgs-x">เส้นทาง ${esc(CFG.gateTrack||'')}: ${esc(s.rngb)}</div>`:''}<div class="lgs-m">${days}${s.o?`<span>ผู้รับผิดชอบ: ${esc(s.o)}</span>`:''}${o?'<span class="bg">อาจเกิดขึ้น · ทำซ้ำได้</span>':''}${dl?'<span class="bg">กำหนดเวลา ไม่ใช่เวลาดำเนินการ</span>':''}${s.lg?'<span class="bg">ขั้นตอนเดิม</span>':''}${cur.has(s.k)?'<span class="hr">ท่านอยู่ที่นี่</span>':''}</div></li>`;
+  const own=s.o?`<span class="lgs-o"><i class="ph-bold ph-user-circle"></i><span>ผู้รับผิดชอบ: <b>${esc(s.o)}</b></span></span>`:'';
+  const bgs=(o?'<span class="bg">อาจเกิดขึ้น · ทำซ้ำได้</span>':'')+(dl?'<span class="bg">กำหนดเวลา ไม่ใช่เวลาดำเนินการ</span>':'')+(s.lg?'<span class="bg">ขั้นตอนเดิม</span>':'')+(cur.has(s.k)?'<span class="hr">ท่านอยู่ที่นี่</span>':'');
+  const dpill=dl?`<span class="lgs-days">กำหนด ${s.sla} วัน</span>`:s.sla?`<span class="lgs-days">ไม่เกิน ${s.sla} วัน${v?' · ผันแปรมาก':''}</span>`:'<span class="lgs-days no">ไม่นับเวลา</span>';
+  h+=`<li class="lgs${o?' opt':''}${dl?' lgs-dl':''}${cur.has(s.k)?' here':''}"><div class="lgs-h"><span class="lgs-ic tone-${tone(s.k)}"><i class="ph-bold ${SIC[s.k]||'ph-flag'}"></i></span><div class="lgs-t">${fmtT(s.t,true)}</div>${dpill}</div><p class="lgs-d">${esc(d||'')}</p>${(!its||!its.length)&&s.hb&&s.rngb?`<div class="lgs-x">เส้นทาง ${esc(CFG.gateTrack||'')}: ${esc(s.rngb)}</div>`:''}${own||bgs?`<div class="lgs-f">${own}${bgs}</div>`:''}</li>`;
  });
  if(open)h+='</ol>';
  if(L.some(s=>s.end))h+='<div class="lg-end">ปิดเคส ✓</div>';
@@ -2552,7 +2572,7 @@ setTimeout(offBoot,15000);
 async function boot(){$('#t-guide').innerHTML=skel(3);
  /* ยิง config กับ verify พร้อมกัน (เดิมรอ config เสร็จก่อนค่อย verify = 2 รอบรอ GAS) และแสดง config ที่แคชไว้ทันที แล้วอัปเดตเมื่อของจริงมาถึง — config ไม่มีข้อมูลบุคคล */
  const vp=(TOKEN&&!USER)?api('verify',[TOKEN]):null,cp=api('config');
- const draw=c=>{CFG=c;initQr();$('#s-track').innerHTML=trkOpts('',false);if(DEMO.on)demoBar();$('#ttl').textContent=c.title;$('#org').textContent=c.org;$('#t-guide').innerHTML=guideHtml();$('#s-route').innerHTML=routeHtml()};
+ const draw=c=>{CFG=ownerFix(c);initQr();$('#s-track').innerHTML=trkOpts('',false);if(DEMO.on)demoBar();$('#ttl').textContent=c.title;$('#org').textContent=c.org;$('#t-guide').innerHTML=guideHtml();$('#s-route').innerHTML=routeHtml()};
  let shown='';try{const k=localStorage.getItem('awc_cfg');if(k){const j=JSON.parse(k);if(j&&j.stages&&j.title){draw(j);shown=k}}}catch(e){}
  const c=await cp;
  if(c.ok){const o=Object.assign({},c);delete o.ok;const k=JSON.stringify(o);try{localStorage.setItem('awc_cfg',k)}catch(e){}if(k!==shown)draw(o)}
