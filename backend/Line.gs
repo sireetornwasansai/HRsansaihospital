@@ -104,7 +104,7 @@ function lineProfile_(uid) { try { var r = lineCall_('get', '/v2/bot/profile/' +
 function tx_(s, n) { s = String(s == null ? '' : s).trim(); return s ? s.slice(0, n || 300) : '-'; }
 /* ชื่อ-นามสกุลผู้ยื่น (คำนำหน้า+ชื่อ+นามสกุล) — แสดงคู่กับรหัสติดตามในการ์ด LINE */
 function fullName_(it) { return ((it && it.prefix) || '') + ((it && it.first) || '') + ' ' + ((it && it.last) || ''); }
-function idRows_(it) { var n = fullName_(it).trim(); return n ? [frow_('รหัสติดตาม', it.id), frow_('ผู้ยื่น', n)] : [frow_('รหัสติดตาม', it.id)]; }
+function idRows_(it) { var n = fullName_(it).trim(); return n ? [frow_('รหัสติดตาม', it.id), frow_('ผู้ขอเข้ารับการประเมิน', n)] : [frow_('รหัสติดตาม', it.id)]; }
 function frow_(k, v) {
   return { type: 'box', layout: 'baseline', spacing: 'sm', margin: 'md', contents: [
     { type: 'text', text: k, color: '#51676f', size: 'sm', flex: 3 }, { type: 'text', text: tx_(v), wrap: true, size: 'sm', flex: 6 }] };
@@ -342,7 +342,7 @@ function lnlRows_(max) {
 function linePre_(cid, id, type, sender, text) {
   if (!lineEnabled_()) { lineLog_(id, cid, type, sender, text, null, 'skipped', 'ยังไม่ได้ตั้งค่า LINE_CHANNEL_ACCESS_TOKEN'); return { ok: false, reason: 'disabled', msg: 'ยังไม่ได้ตั้งค่า LINE (ผู้ดูแลระบบต้องใส่ Channel access token)' }; }
   var users = lineUsersByCid_(cid);
-  if (!users.length) { lineLog_(id, cid, type, sender, text, null, 'no_line', 'ผู้ยื่นยังไม่ได้เชื่อมต่อ LINE'); return { ok: false, reason: 'none', msg: 'ผู้ยื่นรายนี้ยังไม่ได้เชื่อมต่อ LINE' }; }
+  if (!users.length) { lineLog_(id, cid, type, sender, text, null, 'no_line', 'ผู้ขอเข้ารับการประเมินยังไม่ได้เชื่อมต่อ LINE'); return { ok: false, reason: 'none', msg: 'ผู้ขอเข้ารับการประเมินรายนี้ยังไม่ได้เชื่อมต่อ LINE' }; }
   return { ok: true, users: users };
 }
 function lineSend_(users, cid, id, type, sender, messages, text, file) {
@@ -362,7 +362,7 @@ function autoNotify_(it, sender, head, file) {
     if (!pre.ok) return { sent: 0, failed: 0, skipped: pre.reason, msg: pre.msg };
     var msgs = [safeFlex_(function (z) { return flexStatus_(z, head === 'ยื่นเอกสารแล้ว' ? 'ได้รับเอกสารของท่านแล้ว' : 'อัปเดตสถานะ อวช.'); }, it)];
     var ackId = ackNewId_(); if (!ackBtn_(msgs[0], ackId)) ackId = '';   // ปุ่ม "รับทราบ" (ไม่บังคับ) — สร้างรายการในแท็บ รับทราบ หลังส่งสำเร็จเท่านั้น
-    if (file && file.shared) msgs.push(flexFile_(file));          // ถ้า Drive ไม่อนุญาตแชร์ลิงก์ ผู้ยื่นจะเปิดไม่ได้ จึงไม่ส่งการ์ดไฟล์
+    if (file && file.shared) msgs.push(flexFile_(file));          // ถ้า Drive ไม่อนุญาตแชร์ลิงก์ ผู้ขอเข้ารับการประเมินจะเปิดไม่ได้ จึงไม่ส่งการ์ดไฟล์
     var res = lineSend_(pre.users, it.cid, it.id, 'auto', sender, msgs, text, file);
     if (ackId && res.sent > 0) { try { ackAdd_({ id: ackId, title: ACK_ST + stageLabel_(it), items: [], due: '' }, it, sender); } catch (e3) { log_('line_ack', sender, 'error', String(e3.message || e3)); } }
     return res;
@@ -490,7 +490,7 @@ function lineAck_(ev, mine, mid) {
     var nowS = now_();
     ackSet_(a.row, 9, ACK_DONE); ackSet_(a.row, 10, nowS); ackSet_(a.row, 11, CUR_UID_ || mine.uid);
     a.st = ACK_DONE; a.at = nowS;
-    lineLog_(a.sid, a.cid, 'ack', '', 'ผู้ยื่นกดรับทราบ: ' + a.title, null, 'success', a.id);
+    lineLog_(a.sid, a.cid, 'ack', '', 'ผู้ขอเข้ารับการประเมินกดรับทราบ: ' + a.title, null, 'success', a.id);
     var msgs = [flexAckDone_(a, false)];
     if (left > 0) msgs.push({ type: 'text', text: 'ยังมีอีก ' + left + ' ข้อความที่ยังไม่ได้กดรับทราบ หากต้องการ กดปุ่ม "รับทราบ" ในการ์ดแต่ละใบได้เลย' });
     lineReply_(ev.replyToken, msgs);
