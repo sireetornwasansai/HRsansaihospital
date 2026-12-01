@@ -170,7 +170,7 @@ header nav a.out{margin-left:auto;border:1.5px solid var(--line)}
 .dbadge.late{background:#ffe4e6;color:#be123c}.dbadge.ok{background:#d1fae5;color:#047857}.dbadge.wait{background:#fef3c7;color:#b45309}
 .dbadges{display:flex;gap:8px;flex-wrap:wrap}
 
-/* --- ข้อมูลผู้ยื่น --- */
+/* --- ข้อมูลผู้ขอรับการประเมิน --- */
 .who{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .who-l{display:flex;gap:14px;align-items:center;min-width:0}
 .avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;flex:none;background:var(--t,#0f766e);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--tb,#ccfbf1);overflow:hidden}
@@ -228,7 +228,7 @@ header nav a.out{margin-left:auto;border:1.5px solid var(--line)}
 .dtl-item.is-minor .dtl-title{font-weight:500;font-size:14px}
 .dtl-new{font-size:11px;font-weight:700;background:var(--tg);color:#fff;border-radius:999px;padding:0 8px;margin-left:6px}
 
-/* --- รายละเอียดผู้ยื่น (kv) --- */
+/* --- รายละเอียดผู้ขอรับการประเมิน (kv) --- */
 .dgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-bottom:16px}
 @media(min-width:900px){.dgrid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 .card-t{display:flex;gap:10px;align-items:center;font-size:17px;font-weight:700;margin:0 0 14px}
@@ -519,7 +519,7 @@ body.wide .wrap{max-width:1320px}
 .rd-n{margin-top:6px;padding:8px 12px;border-radius:10px;background:#fffbeb;color:#78350f;font-size:14px}
 .rd-f{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:13.5px;color:#065f46;flex-wrap:wrap}
 .rds-tip{margin-top:12px;font-size:13.5px}
-/* แนบไฟล์เล่ม 2 (ผู้ยื่น) */
+/* แนบไฟล์เล่ม 2 (ผู้ขอรับการประเมิน) */
 .attd{padding:0}.attd>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:56px;padding:12px 20px;font-weight:700}
 .attd>summary::-webkit-details-marker{display:none}.attd>summary .cv{margin-left:auto;transition:transform .15s}.attd[open]>summary .cv{transform:rotate(180deg)}
 .attd>summary .ico{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--tb,#e0f2fe);color:var(--t,#0369a1);font-size:19px}
@@ -1158,7 +1158,7 @@ function confirmBox(o,run){return new Promise(res=>{const d=$('#dc'),ok=$('#dc-o
  const fin=v=>{if(done)return;done=true;res(v)};
  ok.onclick=async()=>{busy(ok,1,'กำลังดำเนินการ...');cx.disabled=true;let good=false;try{if(run)await run();good=true}catch(er){msg(m,er.message||String(er))}busy(ok,0);cx.disabled=false;if(good){fin(true);d.close()}};
  cx.onclick=()=>d.close();d.addEventListener('close',()=>fin(false),{once:true});dlgOpen(d);setTimeout(()=>cx.focus(),30)})}
-/* ===================== แบบประเมินความพึงพอใจ (ผู้ยื่น + เจ้าหน้าที่) — บังคับก่อนปิดเคส ===================== */
+/* ===================== แบบประเมินความพึงพอใจ (ผู้ขอรับการประเมิน + เจ้าหน้าที่) — บังคับก่อนปิดเคส ===================== */
 let PENDING_RATE='',PENDING_RETRO=null,RATE_SKIP={},SVS=null,SRL=[];
 const SVQ=()=>(CFG.survey&&CFG.survey.q)||[],SVA=()=>(CFG.survey&&CFG.survey.aspects)||[],SVE=()=>(CFG.survey&&CFG.survey.exp)||[];
 function scaleHtml(key,val){return `<div class="sv-sc" role="radiogroup">${[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${val===n}" data-k="${key}" data-v="${n}" class="${val===n?'on':''}">${n}</button>`).join('')}</div><div class="sv-lg"><span>น้อยที่สุด</span><span>มากที่สุด</span></div>`}
@@ -1191,13 +1191,13 @@ function openSurvey(o){return new Promise(res=>{const quick=o.mode==='quick',n=q
  const S=SVS={o,quick,n,step:0,q:Array(16).fill(0),exp:-1,quickV:0,c:['','',''],res,done:false};
  $('#sv-role').className='dbadge '+(o.role==='admin'?'wait':'ok');$('#sv-role').textContent=o.role==='admin'?'เจ้าหน้าที่ (ผู้ใช้งานระบบ)':'ผู้ขอรับการประเมิน อวช.';msg($('#sv-m'),'');
  $('#sv-lock').style.display=o.retro?'none':'';svDraw();$('#dsv').addEventListener('close',()=>{if(!S.done)res(false);if(SVS===S)SVS=null},{once:true});dlgOpen($('#dsv'))})}
-/* ผู้ยื่น: ประเมินเพื่อปิดเคส (เด้งอัตโนมัติเมื่อเปิดหน้าติดตามและมีเคสรอประเมิน / จากลิงก์ใน LINE) */
+/* ผู้ขอรับการประเมิน: ประเมินเพื่อปิดเคส (เด้งอัตโนมัติเมื่อเปิดหน้าติดตามและมีเคสรอประเมิน / จากลิงก์ใน LINE) */
 function rateCase(id){const it=(LASTDATA&&LASTDATA.items||[]).find(x=>x.id===id);if(!it||it.status!=='closing')return;
  openSurvey({role:'applicant',mode:'full',id,sub:id+(it.title?' · '+it.title:''),okLabel:'ส่งแบบประเมินและปิดเคส',submit:p=>api('surveyApplicant',[LASTCID,id,p],{timeout:120000,write:true})})
   .then(d=>{if(d){toast('ขอบคุณสำหรับการประเมิน — ปิดเคสเรียบร้อยแล้ว','ok',8000);$('#t-go').click()}else RATE_SKIP[id]=1})}
 const rateBanner=it=>`<div class="msg warn" style="margin:0 0 16px"><i class="ph-fill ph-star"></i><div><b>ขั้นตอนสุดท้าย: ประเมินความพึงพอใจเพื่อปิดเคส</b><br>เอกสารของท่านดำเนินการครบแล้ว กรุณาประเมินความพึงพอใจต่อระบบ (ประมาณ 2 นาที) เจ้าหน้าที่จึงจะปิดเคสได้<div style="margin-top:10px"><button class="btn" type="button" data-rate="${esc(it.id)}"><i class="ph-bold ph-star"></i> ประเมินความพึงพอใจ</button></div></div></div>`;
 function rateAuto(items){if(PENDING_RETRO){const R=PENDING_RETRO;PENDING_RETRO=null;const t=items.find(i=>i.id===R.id);if(t&&t.status==='promoted'){setTimeout(()=>retroCase(R,t),450);return}toast('ไม่พบรายการตามลิงก์ในเลขบัตรนี้ หรือรายการนี้ยังไม่ปิดเคส','warn',9000)}const t=items.find(i=>i.status==='closing'&&PENDING_RATE&&i.id===PENDING_RATE)||items.find(i=>i.status==='closing'&&!RATE_SKIP[i.id]);PENDING_RATE='';if(t)setTimeout(()=>rateCase(t.id),450)}
-/* เจ้าหน้าที่: ปิดเคส = ประเมิน → รอผู้ยื่นประเมิน → ระบบปิดเคสให้ */
+/* เจ้าหน้าที่: ปิดเคส = ประเมิน → รอผู้ขอรับการประเมินประเมิน → ระบบปิดเคสให้ */
 async function promote(id,note){const r0=ROWS.find(x=>x.id===id);
  if(r0&&r0.status==='closing')return toast('เจ้าหน้าที่ประเมินแล้ว — รอผู้ขอรับการประเมินประเมินความพึงพอใจ ระบบจะปิดเคสให้อัตโนมัติ','info');
  if(r0&&r0.status!=='cmd_gov'&&r0.status!=='cmd_gov_ok')return toast('ปิดเคสได้เมื่อรายการอยู่ในขั้น “ผู้ว่าราชการจังหวัดลงนาม (คำสั่งเลื่อนระดับ)” เท่านั้น','err');
@@ -1208,11 +1208,11 @@ async function promote(id,note){const r0=ROWS.find(x=>x.id===id);
  if(inf.haveAdmin){let R=null;const ok=await confirmBox({title:'ส่งให้ผู้ขอรับการประเมินประเมิน '+id+'?',text:'เจ้าหน้าที่ประเมินเคสนี้ไว้แล้ว — ระบบจะเปลี่ยนสถานะเป็น “รอผู้ขอรับการประเมินประเมินเพื่อปิดเคส” และแจ้งผู้ขอรับการประเมินให้ประเมิน เมื่อผู้ขอรับการประเมินประเมินครบ ระบบจะปิดเคสให้อัตโนมัติ',ok:'ส่งให้ผู้ขอรับการประเมินประเมิน',icon:'ph-star'},async()=>{R=await api('closeRequest',[TOKEN,id,null,note||''],{timeout:120000,write:true});if(!R.ok)throw new Error(R.message)});if(ok&&R)done(R);return}
  const d=await openSurvey({role:'admin',mode:inf.mode,id,sub:(r0?r0.prefix+r0.first+' '+r0.last+' · ':'')+id,okLabel:'ส่งแบบประเมิน แล้วให้ผู้ขอรับการประเมินประเมินต่อ',submit:p=>api('closeRequest',[TOKEN,id,p,note||''],{timeout:120000,write:true})});
  if(d)done(d)}
-/* ผู้ยื่น: ประเมินย้อนหลังจากลิงก์เฉพาะเคส (#retro-รหัส.ลายเซ็น) — ตรวจลิงก์ก่อนเปิดแบบประเมิน กันกรอกจนจบแล้วเพิ่งรู้ว่าลิงก์ใช้ไม่ได้ */
+/* ผู้ขอรับการประเมิน: ประเมินย้อนหลังจากลิงก์เฉพาะเคส (#retro-รหัส.ลายเซ็น) — ตรวจลิงก์ก่อนเปิดแบบประเมิน กันกรอกจนจบแล้วเพิ่งรู้ว่าลิงก์ใช้ไม่ได้ */
 async function retroCase(R,it){const c=await api('surveyRetro',[LASTCID,R.id,R.sig,null]);if(!c.ok)return toast(c.message,'err',9000);
  const d=await openSurvey({role:'applicant',mode:'full',retro:true,id:R.id,sub:R.id+(it&&it.title?' · '+it.title:'')+' · ประเมินย้อนหลัง',okLabel:'ส่งแบบประเมิน',submit:p=>api('surveyRetro',[LASTCID,R.id,R.sig,p],{timeout:120000,write:true})});
  if(d){toast('ขอบคุณสำหรับการประเมินความพึงพอใจ','ok',8000);$('#t-go').click()}}
-/* เจ้าหน้าที่ (admin): รายการเคสที่ปิดแล้วแต่ผู้ยื่นยังไม่ประเมิน → คัดลอกลิงก์เฉพาะเคส / ส่งทาง LINE */
+/* เจ้าหน้าที่ (admin): รายการเคสที่ปิดแล้วแต่ผู้ขอรับการประเมินยังไม่ประเมิน → คัดลอกลิงก์เฉพาะเคส / ส่งทาง LINE */
 function srDraw(){const q=$('#sr-q').value.trim().toLowerCase(),mn=+$('#sr-min').value,gl=$('#sr-gl').value==='1',L=SRL.filter(x=>x.hisN>=mn&&(!gl||x.hisNew>0)&&(!q||(x.id+' '+x.name+' '+x.title).toLowerCase().includes(q))),ln=CFG.line&&CFG.line.enabled;
  $('#sr-list').innerHTML=(L.length?`<div class="meta" style="margin:4px 0">${L.length} รายการ (จากทั้งหมด ${SRL.length})</div>`+L.map(x=>`<div class="sr-i"><div style="min-width:0;flex:1 1 220px"><b>${esc(x.name)}</b> <span class="meta">${esc(x.id)}</span><div class="meta">${esc(x.title)}${x.upd?' · ปิดเมื่อ '+esc(thD(x.upd.slice(0,10))):''}</div><div class="meta">สถานะ <b>${x.hisN}</b> รายการ (ตั้งแต่เปิดระบบ ${x.hisNew}) · ใช้ระบบ ${x.days} วัน</div></div><div class="row"><button class="btn sec" type="button" data-sr-c="${esc(x.id)}"><i class="ph-bold ph-copy"></i> คัดลอกลิงก์</button>${ln?`<button class="btn sec" type="button" data-sr-l="${esc(x.id)}"><i class="ph-bold ph-paper-plane-tilt"></i> ส่ง LINE</button>`:''}</div></div>`).join(''):'<div class="meta" style="padding:12px 0">ไม่มีรายการที่รอประเมินย้อนหลัง</div>')}
 $('#sr-q').addEventListener('input',srDraw);$('#sr-min').addEventListener('change',srDraw);$('#sr-gl').addEventListener('change',srDraw);$('#sr-x').onclick=()=>$('#dsr').close();
@@ -1455,7 +1455,7 @@ function route(){let v=(location.hash||'#track').slice(1);if(/^retro-/.test(v)){
 addEventListener('hashchange',route);
 
 
-/* ===================== เอกสาร/แบบฟอร์มสำหรับผู้ยื่น (อ่านรายการจาก assets/forms/forms.json) ===================== */
+/* ===================== เอกสาร/แบบฟอร์มสำหรับผู้ขอรับการประเมิน (อ่านรายการจาก assets/forms/forms.json) ===================== */
 let DCD=null,DCL='';
 const DC_ICO={docx:'ph-file-doc',pdf:'ph-file-pdf'},DC_LBL={docx:'Word (.docx)',pdf:'PDF'};
 const dcKb=k=>k>=1024?(k/1024).toFixed(1)+' MB':k+' KB';
@@ -1713,7 +1713,7 @@ function bindQa(){$$('[data-qa] form').forEach(f=>f.onsubmit=async e=>{e.prevent
  const it=LASTDATA.items.find(x=>x.id===id);it.qa=d.thread;card.outerHTML=qaCard(it);bindQa();toast('ส่งข้อความถึงเจ้าหน้าที่แล้ว')})}
 const bkk0=()=>new Date(nowMs()+7*36e5).toISOString().replace('T',' ').slice(0,19);
 function notFound(o,t){if(/ไม่พบ/.test(t||''))o.innerHTML=`<div class="card empty-s"><i class="ph-duotone ph-magnifying-glass"></i><h2>ไม่พบเลขบัตรประชาชนนี้ในระบบ</h2><p class="meta">ตรวจสอบตัวเลขอีกครั้ง หรือหากยังไม่เคยยื่นเอกสาร ให้ยื่นเอกสารก่อน แล้วกลับมาติดตามสถานะ</p><a class="btn" href="#submit"><i class="ph-bold ph-upload-simple"></i> ยื่นเอกสาร</a></div>`;else msg(o,t)}
-/* เชื่อมต่อ LINE ฝั่งผู้ยื่น: เลขบัตร + เลขท้ายเบอร์โทร → รับรหัส 6 หลัก → พิมพ์รหัสในแชท LINE OA */
+/* เชื่อมต่อ LINE ฝั่งผู้ขอรับการประเมิน: เลขบัตร + เลขท้ายเบอร์โทร → รับรหัส 6 หลัก → พิมพ์รหัสในแชท LINE OA */
 function openLink(cid){cid=typeof cid==='string'?cid:LASTCID;if(!cid)return toast('กรุณาค้นหาด้วยเลขบัตรประชาชนก่อน','warn');LASTCID=cid;
  $('#l-body').innerHTML=`<a class="mnbtn" href="manual/line.html" target="_blank" rel="noopener" style="margin:0 0 14px"><span class="ic"><i class="ph-bold ph-book-open-text" aria-hidden="true"></i></span><span class="tx">อ่านคู่มือก่อน: วิธีเชื่อมต่อ LINE<small>ภาพประกอบ 1 หน้า ชี้ปุ่มทุกขั้นตอน อ่านไม่ถึง 1 นาที</small></span><span class="go">เปิดอ่าน</span></a><p>เพื่อป้องกันผู้อื่นผูก LINE แทนท่าน กรุณายืนยันตัวตนด้วยเลข 4 ตัวท้ายของเบอร์โทรศัพท์ที่ลงทะเบียนไว้กับ HR</p>
  <form id="f-lk"><label class="req" for="lk-4">เลข 4 ตัวท้ายของเบอร์โทรศัพท์</label><input id="lk-4" inputmode="numeric" maxlength="4" pattern="\\d{4}" autocomplete="off" required style="max-width:200px"><div id="lk-m" aria-live="polite"></div>
@@ -1749,7 +1749,7 @@ function qrHtml(){const L=(CFG&&CFG.line)||{};if(!L.enabled)return '';const img=
 function initQr(){const h=qrHtml(),b=$('#s-qr');if(!b)return;b.innerHTML=h;b.hidden=!h}
 const FSUB=mkFile($('#s-file'),{exts:['pdf','doc','docx','zip'],max:8,hint:'รองรับ pdf, doc, docx, zip ไม่เกิน 8 MB'});
 $('#s-cid').addEventListener('input',e=>e.target.value=fmtCid(e.target.value));
-/* เติมข้อมูลผู้ยื่นจากทะเบียนบุคลากร (allstaff): force=false เติมเฉพาะช่องที่ยังว่าง (ตอนกรอกเลขบัตร) | force=true ทับค่าเดิม (ตอนผู้ใช้เลือกชื่อจากรายการ)
+/* เติมข้อมูลผู้ขอรับการประเมินจากทะเบียนบุคลากร (allstaff): force=false เติมเฉพาะช่องที่ยังว่าง (ตอนกรอกเลขบัตร) | force=true ทับค่าเดิม (ตอนผู้ใช้เลือกชื่อจากรายการ)
  * ระดับตำแหน่งที่ขอเลื่อน: ใช้ \"ระดับ\" ปัจจุบันใน allstaff จับคู่กับต้นทางของเส้นทาง (เช่น ชำนาญการ → ชำนาญการพิเศษ) ถ้าไม่มีระดับ (เช่น พกส.) จะไม่เลือกให้ */
 function fillStaff(s,force){
  const set=(k,v)=>{const el=$('#s-'+k);if(el&&v&&(force||!el.value))el.value=v};
@@ -1760,7 +1760,7 @@ function fillStaff(s,force){
  if(t&&(force||!tk.value)){tk.value=t.t;tk.dispatchEvent(new Event('change',{bubbles:true}))}
  return t?'':lv&&lv!=='ไม่มี'?lv:''}
 /* ===== ค้นหาชื่อจากทะเบียนบุคลากรขณะพิมพ์ ชื่อ / นามสกุล → เลือกจากรายการแล้วเติมคำนำหน้า ชื่อ นามสกุล ตำแหน่ง กลุ่มงาน เลขที่ตำแหน่ง และระดับตำแหน่งที่ขอเลื่อน =====
- * ไม่เติมเลขบัตรประชาชน/เบอร์โทร (ระบบไม่ส่งมาให้ เพื่อความเป็นส่วนตัว) ผู้ยื่นกรอกเลขบัตรเอง แล้วระบบตรวจรายการเดิมต่อ */
+ * ไม่เติมเลขบัตรประชาชน/เบอร์โทร (ระบบไม่ส่งมาให้ เพื่อความเป็นส่วนตัว) ผู้ขอรับการประเมินกรอกเลขบัตรเอง แล้วระบบตรวจรายการเดิมต่อ */
 const SPK=(()=>{try{let k=sessionStorage.getItem('spk');if(!k){k=Math.random().toString(36).slice(2,12);sessionStorage.setItem('spk',k)}return k}catch(e){return 'x'}})();
 function nameSug(fid){
  const inp=$('#s-'+fid),box=$('#sg-'+fid);let T=0,SEQ=0,items=[],cur=-1;
@@ -2028,7 +2028,7 @@ function dsPreview(){const r=SST;if(!r)return;const st=$('#ds-status').value,ch=
  pv.innerHTML=ch||nt||FDS.get()?`<i class="ph-fill ph-info"></i><div>จะบันทึก ${ch?`สถานะ <b>${fmtT(qkLbl(r,st),true)}</b>`:'หมายเหตุ'} · เวลา <b>${esc(when)}</b>${$('#ds-send').checked?' · ส่งแจ้ง LINE':' · ไม่ส่ง LINE'}</div>`:`<i class="ph-fill ph-info"></i><div>ยังไม่ได้เปลี่ยนสถานะหรือหมายเหตุ</div>`;
  $$('#ds-qk button').forEach(b=>b.classList.toggle('on',b.dataset.k===st))}
 
-/* ---- ชุดคำพูดสำเร็จรูปสำหรับ "หมายเหตุถึงผู้ยื่น" (กดเพื่อเติม/ต่อท้าย แก้ไขข้อความได้) + คำลัดของตนเอง (เก็บในเบราว์เซอร์นี้) ---- */
+/* ---- ชุดคำพูดสำเร็จรูปสำหรับ "หมายเหตุถึงผู้ขอรับการประเมิน" (กดเพื่อเติม/ต่อท้าย แก้ไขข้อความได้) + คำลัดของตนเอง (เก็บในเบราว์เซอร์นี้) ---- */
 const NOTE_BASE=[
  ['รับเอกสารไปถ่ายสำเนา','ph-copy','ขอเชิญท่านมารับเอกสารที่กลุ่มงานทรัพยากรบุคคล เพื่อนำไปถ่ายสำเนาเอกสาร'],
  ['ติดต่อแก้ไขเอกสาร','ph-note-pencil','ขอเชิญท่านติดต่อกลุ่มงานทรัพยากรบุคคล เพื่อดำเนินการแก้ไขเอกสาร'],
@@ -2100,7 +2100,7 @@ $('#ds-ct').onchange=e=>{const on=e.target.checked;$('#ds-tbox').classList.toggl
 $('#ds-file').addEventListener('change',dsPreview);
 $$('#ds-cp input').forEach(x=>x.addEventListener('input',()=>x.removeAttribute('aria-invalid')));
 $('#ds-cp-on').addEventListener('change',e=>$('#ds-cp-g').classList.toggle('hide',!e.target.checked));
-/* เลือก "ได้รับการเลื่อนระดับแล้ว (ปิดเคส)" → ใส่คำยินดี + ข้อความเชิญประเมินในหมายเหตุถึงผู้ยื่น (แก้ไขได้) ; เลือกสถานะอื่นกลับ → คืนหมายเหตุเดิม */
+/* เลือก "ได้รับการเลื่อนระดับแล้ว (ปิดเคส)" → ใส่คำยินดี + ข้อความเชิญประเมินในหมายเหตุถึงผู้ขอรับการประเมิน (แก้ไขได้) ; เลือกสถานะอื่นกลับ → คืนหมายเหตุเดิม */
 const CONGRATS_NOTE='ขอแสดงความยินดีกับท่านที่ได้รับการเลื่อนระดับ ขอบคุณที่ทุ่มเทและให้ความร่วมมือตลอดกระบวนการ กรุณาประเมินความพึงพอใจต่อระบบ (ใช้เวลาประมาณ 2 นาที) เพื่อให้ระบบปิดเคสเรียบร้อย';
 $('#ds-status').addEventListener('change',()=>{const r=SST,n=$('#ds-note');if(!r)return;const st=$('#ds-status').value,v=n.value.trim();
  if(st==='promoted'&&r.status!=='promoted'){if(!v||v===(r.note||'').trim()){n.value=CONGRATS_NOTE;n.dispatchEvent(new Event('input',{bubbles:true}))}}
@@ -2127,7 +2127,7 @@ $('#ds-save').onclick=async()=>{const b=$('#ds-save'),m=$('#ds-msg'),r=SST;if(!r
   const D=d.dispatch;if(D){if(D.sent>0)t+=' · ส่งการ์ดให้ผู้ขอรับการประเมินทำสำเนาเอกสารอีกใบแล้ว';else if(!D.skipped){t+=' · แต่การ์ดทำสำเนาส่งไม่สำเร็จ';k='err'}else t+=' · ไม่ได้ส่งการ์ดทำสำเนาทาง LINE (ผู้ขอรับการประเมินยังไม่ผูก LINE) จำนวนเล่มบันทึกไว้ในหมายเหตุแล้ว'}
   toast(t,k,7000)}
  loadList()};
-/* ---- ไฟล์แนบจากผู้ยื่น (เจ้าหน้าที่ดู) ---- */
+/* ---- ไฟล์แนบจากผู้ขอรับการประเมิน (เจ้าหน้าที่ดู) ---- */
 const ATK={book2:'ไฟล์เล่ม 2',revision:'ฉบับแก้ไขตามข้อเสนอแนะกรรมการ',acting:'หนังสือคำสั่งรักษาการในตำแหน่ง'};
 async function openAtt(id){const r=ROWS.find(x=>x.id===id);if(!r)return;$('#da-sub').textContent=`${r.id} · ${r.prefix}${r.first} ${r.last}${r.title?' · ผลงาน: '+r.title:''}`;$('#da-b').innerHTML=skel(2);dlgOpen($('#da'));
  const d=await api('attList',[TOKEN,id]);if(!d.ok){$('#da-b').innerHTML='';return msg($('#da-b'),d.message)}
@@ -2145,7 +2145,7 @@ async function openAtt(id){const r=ROWS.find(x=>x.id===id);if(!r)return;$('#da-s
   $$('#da-b .attl li').forEach((li,i)=>{const a=d.rows[i];if(a&&a.kind==='acting'){const bt=document.createElement('button');bt.type='button';bt.className='btn sm sec';bt.innerHTML='<i class="ph-bold ph-trash"></i> ลบ';bt.onclick=()=>confirmBox({title:'ลบหนังสือคำสั่งรักษาการนี้?',text:'ไฟล์: '+a.name+' — สถานะและวันเริ่มนับ 180 วันไม่เปลี่ยน ควรแนบหนังสือที่ถูกต้องแทน',ok:'ลบ',icon:'ph-trash'},async()=>{const x=await api('actingDel',[TOKEN,id,a.row],{write:true});if(!x.ok)throw new Error(x.message)}).then(ok=>{if(ok){toast('ลบแล้ว');openAtt(id)}});li.lastElementChild.appendChild(bt)}})}
  renderList()}
 $('#da-x').onclick=()=>$('#da').close();
-/* ---- ผู้ยื่น: แนบไฟล์เล่ม 2 เพิ่มเติม (ไม่เปลี่ยนสถานะ — เป็นข้อมูลให้งานทรัพยากรบุคคล) ---- */
+/* ---- ผู้ขอรับการประเมิน: แนบไฟล์เล่ม 2 เพิ่มเติม (ไม่เปลี่ยนสถานะ — เป็นข้อมูลให้งานทรัพยากรบุคคล) ---- */
 const AFM={};
 function attCard(it){const g=stg(it.status),ended=!!g.end,L=it.att||[],fx=it.fx||0,openIt=!ended&&(g.fix||g.rep||g.k==='b1_signed'||g.k==='b1_acting'||g.k==='b2_submit'||g.book===1.5||L.length>0);
  const list=L.length?`<ul class="attl">${L.slice().reverse().map(a=>`<li><i class="ph-fill ph-file-text"></i><div><b>${esc(a.name)}</b><span class="meta">${esc(ATK[a.kind]||a.kind)}${a.round?' ครั้งที่ '+esc(a.round):''} · ${esc(thDT(a.t))}</span>${a.note?`<span class="meta">${esc(a.note)}</span>`:''}</div></li>`).join('')}</ul>`:'';
@@ -2540,7 +2540,7 @@ DEMO.run=function(fn,a){const db=this.load(),self=this,now=Date.now(),ok=o=>Obje
  case 'reportGet':{db.sv=db.sv||[];const ym=a[1],sv=role=>{const L=db.sv.filter(x=>x.role===role);return{n:L.length,full:L.length,overall:L.length?4.5:null,aspects:(CFG.survey&&CFG.survey.aspects||[]).map(g=>({t:g.t,avg:L.length?4.4:null}))}};
   return ok({report:{ym,generated:bkkS(now),submitted:db.subs.length,closed:db.subs.filter(r=>r.status==='promoted').length,cancelled:db.subs.filter(r=>r.status==='cancelled').length,active:db.subs.filter(r=>!stg(r.status).end).length,overdue:2,near180:1,over180:0,waitingRate:db.subs.filter(r=>r.status==='closing').length,qa:db.qa.length,calls:null,callsNote:'',baseline:null,stages:[{k:'b1_check',t:'ตรวจสอบเล่ม 1 (ตัวอย่าง)',ord:1,sla:5,n:4,avg:3.5,late:2,rev:0}],sv:{applicant:sv('applicant'),admin:sv('admin')},to:'hrm@sansaihospital.go.th',sent:''}})}
  case 'stageCases':{const k=a[2]||'b1_check',S=stg(k),sla=S.sla||5,rv=db.dly||{},nm=['นางสาวตัวอย่าง หนึ่ง','นายตัวอย่าง สอง','นางตัวอย่าง สาม'],mk=(i,d,open)=>{const id='AWC-DEMO-'+(i+1);return{id,name:nm[i],pos:'พยาบาลวิชาชีพ',trk:(CFG.tracks||[])[0]?CFG.tracks[0].t:'',title:'ผลงานตัวอย่าง '+(i+1),k,occ:1,t0:'2026-10-02 09:00:00',t1:open?null:'2026-10-20 09:00:00',d,sla,over:Math.round((d-sla)*10)/10,late:d>sla,open,stage:S.t,owner:S.o||'',rev:rv[id+'|'+k+'|1']||null,tl:[{t:'ยื่นเอกสาร เล่ม 1 (รับเอกสารแล้ว)',at:'2026-10-01 10:00:00',d:1,sla:0,late:false,cur:false,here:false,end:false},{t:S.t,at:'2026-10-02 09:00:00',d,sla,late:d>sla,cur:open,here:true,end:false}]}};
-  return ok({ym:a[1],stage:a[2]?{k,t:S.t,sla,o:S.o||'',rng:S.rng||''}:null,done:a[2]?[mk(0,sla+8),mk(1,sla+2)]:[],open:[mk(2,sla+20,true)],causes:[{k:'applicant',g:'ฝั่งผู้ขอรับการประเมิน',t:'ผู้ขอรับการประเมินแก้ไข / ส่งเอกสารล่าช้า'},{k:'withdraw',g:'ฝั่งผู้ขอรับการประเมิน',t:'ยกเลิกการส่งประเมิน (ผู้ขอรับการประเมินไม่ดำเนินการต่อ)'},{k:'docs',g:'ฝั่งผู้ขอรับการประเมิน',t:'เอกสารไม่ครบ หรือต้องแก้ไขหลายรอบ'},{k:'hr',g:'ภายในกลุ่มงานทรัพยากรบุคคล',t:'ตรวจสอบ / เสนอลงนามภายในล่าช้า'},{k:'sysdelay',g:'ภายในกลุ่มงานทรัพยากรบุคคล',t:'บันทึกสถานะในระบบช้ากว่าที่ดำเนินการจริง'},{k:'sign',g:'หน่วยงานภายนอก',t:'รอลงนาม (ผอ. / นายแพทย์สาธารณสุขจังหวัด / ผวจ.)'},{k:'round',g:'หน่วยงานภายนอก',t:'รอรอบประชุม / คณะกรรมการอ่านผลงาน'},{k:'external',g:'หน่วยงานภายนอก',t:'สำนักงานสาธารณสุขจังหวัดเชียงใหม่ (สสจ.) / เขตสุขภาพที่ 1 ตอบกลับช้า'},{k:'other',g:'อื่น ๆ',t:'อื่น ๆ (ระบุในหมายเหตุ)'}],nowMs:Date.now()})}
+  return ok({ym:a[1],stage:a[2]?{k,t:S.t,sla,o:S.o||'',rng:S.rng||''}:null,done:a[2]?[mk(0,sla+8),mk(1,sla+2)]:[],open:[mk(2,sla+20,true)],causes:[{k:'applicant',g:'ฝั่งผู้ขอรับการประเมิน',t:'ผู้ขอรับการประเมินแก้ไข / ส่งเอกสารล่าช้า'},{k:'withdraw',g:'ฝั่งผู้ขอรับการประเมิน',t:'ยกเลิกการส่งประเมิน (ผู้ขอรับการประเมินไม่ดำเนินการต่อ)'},{k:'docs',g:'ฝั่งผู้ขอรับการประเมิน',t:'เอกสารไม่ครบ หรือต้องแก้ไขหลายรอบ'},{k:'hr',g:'ภายในกลุ่มงานทรัพยากรบุคคล',t:'ตรวจสอบ / เสนอลงนามภายในล่าช้า'},{k:'sysdelay',g:'ภายในกลุ่มงานทรัพยากรบุคคล',t:'บันทึกสถานะในระบบช้ากว่าที่ดำเนินการจริง'},{k:'sign',g:'หน่วยงานภายนอก',t:'รอลงนาม (ผอ. / นายแพทย์สาธารณสุขจังหวัด / ผวจ.)'},{k:'round',g:'หน่วยงานภายนอก',t:'รอรอบประชุม / คณะกรรมการพิจารณาประเมินผลงาน'},{k:'external',g:'หน่วยงานภายนอก',t:'สำนักงานสาธารณสุขจังหวัดเชียงใหม่ (สสจ.) / เขตสุขภาพที่ 1 ตอบกลับช้า'},{k:'other',g:'อื่น ๆ',t:'อื่น ๆ (ระบุในหมายเหตุ)'}],nowMs:Date.now()})}
  case 'delaySave':{const p=a[1]||{},key=p.id+'|'+p.k+'|'+p.occ;db.dly=db.dly||{};const cs=p.causes||[],nt=String(p.note||'').trim();if(!cs.length&&!nt){delete db.dly[key];this.save();return ok({rev:null})}db.dly[key]={causes:cs,note:nt,by:DM_BY,at:bkkS(now)};this.save();return ok({rev:db.dly[key]})}
  case 'metSave':return ok({ym:a[1]&&a[1].ym});
  case 'reportSend':return ok({to:'hrm@sansaihospital.go.th'});
