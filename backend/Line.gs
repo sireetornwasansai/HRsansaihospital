@@ -193,8 +193,8 @@ function durationInfo_(it) {
   if (b1End !== undefined) {
     var gStart = b1End, aEnd = first.b1_acting;
     if (gateOn_(it.track)) {
-      /* เส้นทางชำนาญการ → ชำนาญการพิเศษ : ผวจ.ชี้ตัว → HR ออกคำสั่งรักษาการ (ยังไม่นับ 180 วัน) แล้วจึงเริ่มนับ 180 วันส่งเล่ม 2 ; ข้อมูลเก่าที่ยื่นเล่ม 2 แล้วโดยไม่มี b1_acting นับจาก ผวจ.ชี้ตัวเหมือนเดิม */
-      if (aEnd !== undefined || b2Start === undefined) o.rows.push({ k: 'คำสั่งรักษาการในตำแหน่ง : ผู้ว่าฯ ชี้ตัว → HR ออกคำสั่งและอัปเดตสถานะ', v: spanTh_((aEnd !== undefined ? aEnd : now) - b1End), s: aEnd !== undefined ? 'เสร็จสิ้นแล้ว · เริ่มนับ 180 วันส่งเล่ม 2' : 'กำลังดำเนินการ (ยังไม่เริ่มนับ 180 วัน)', done: aEnd !== undefined });
+      /* เส้นทางชำนาญการ → ชำนาญการพิเศษ : ผวจ.ชี้ตัว → กลุ่มงานทรัพยากรบุคคล รพ. ออกคำสั่งรักษาการ (ยังไม่นับ 180 วัน) แล้วจึงเริ่มนับ 180 วันส่งเล่ม 2 ; ข้อมูลเก่าที่ยื่นเล่ม 2 แล้วโดยไม่มี b1_acting นับจาก ผวจ.ชี้ตัวเหมือนเดิม */
+      if (aEnd !== undefined || b2Start === undefined) o.rows.push({ k: 'คำสั่งรักษาการในตำแหน่ง : ผู้ว่าฯ ชี้ตัว → กลุ่มงานทรัพยากรบุคคล รพ. ออกคำสั่งและอัปเดตสถานะ', v: spanTh_((aEnd !== undefined ? aEnd : now) - b1End), s: aEnd !== undefined ? 'เสร็จสิ้นแล้ว · เริ่มนับ 180 วันส่งเล่ม 2' : 'กำลังดำเนินการ (ยังไม่เริ่มนับ 180 วัน)', done: aEnd !== undefined });
       gStart = aEnd !== undefined ? aEnd : (b2Start !== undefined ? b1End : undefined);
     }
   }
@@ -251,7 +251,7 @@ function lineStatusReply_(ev, cid) {
 }
 function flexText_(it, text, head) {
   var body = [{ type: 'text', text: tx_(text, 1000), wrap: true, size: 'md' }, { type: 'separator', margin: 'lg' }].concat(idRows_(it));
-  return svWrap_(it, { type: 'flex', altText: tx_(text, 380), contents: fbubble_(head || 'ข้อความจากกลุ่มงานทรัพยากรบุคคล', '#0f766e', body) });
+  return svWrap_(it, { type: 'flex', altText: tx_(text, 380), contents: fbubble_(head || 'ข้อความจากกลุ่มงานทรัพยากรบุคคล รพ.', '#0f766e', body) });
 }
 function flexFile_(fi) {
   var b = { type: 'bubble', size: 'mega',
@@ -274,7 +274,7 @@ function welcomeMsg_(back) {
     hl,
     { type: 'text', text: 'ถ้าพิมพ์เลขบัตรไม่ได้หรือไม่สำเร็จ', weight: 'bold', size: 'sm', margin: 'lg', wrap: true },
     { type: 'text', text: 'เปิดเว็บติดตามสถานะ → "เชื่อมต่อ LINE" → รับรหัส 6 หลักด้วยตนเอง แล้วพิมพ์รหัสที่นี่', size: 'sm', color: '#51676f', wrap: true, margin: 'xs' },
-    { type: 'text', text: 'หากเชื่อมต่อไม่ได้ กลุ่มงานทรัพยากรบุคคล รพ.สันทราย สามารถผูกบัญชีให้ได้', size: 'sm', color: '#51676f', wrap: true, margin: 'md' }];
+    { type: 'text', text: 'หากเชื่อมต่อไม่ได้ กลุ่มงานทรัพยากรบุคคล รพ. สามารถผูกบัญชีให้ได้', size: 'sm', color: '#51676f', wrap: true, margin: 'md' }];
   if (back) body.push({ type: 'text', text: '(พิมพ์ "สถานะ" เพื่อดูสถานะล่าสุด)', size: 'xs', color: '#51676f', wrap: true, margin: 'md' });
   var m = { type: 'flex', altText: 'กรุณาพิมพ์เลขบัตรประชาชน 13 หลัก มาก่อน เพื่อเชื่อมต่อระบบแจ้งเตือน อวช.', contents: { type: 'bubble', size: 'mega', body: { type: 'box', layout: 'vertical', spacing: 'sm', contents: body } } };
   m.quickReply = helpMsg_('').quickReply;
@@ -371,7 +371,7 @@ function autoNotify_(it, sender, head, file) {
 
 /* ======================================================================
  *  ข้อความ "ต้องดำเนินการ" + ปุ่ม "รับทราบ" (สื่อสารสองทาง)
- *  HR ส่งการ์ดสีแดงพร้อมรายการที่ต้องทำ → ผู้ขอรับการประเมินกดปุ่ม "รับทราบ" ใน LINE (ไม่บังคับ) → ระบบบันทึกเวลา/บัญชีที่กด ลงแท็บ "รับทราบ"
+ *  กลุ่มงานทรัพยากรบุคคล รพ. ส่งการ์ดสีแดงพร้อมรายการที่ต้องทำ → ผู้ขอรับการประเมินกดปุ่ม "รับทราบ" ใน LINE (ไม่บังคับ) → ระบบบันทึกเวลา/บัญชีที่กด ลงแท็บ "รับทราบ"
  *  ไม่มีการเตือนซ้ำ (ไม่รบกวนผู้ขอรับการประเมิน) — ผู้ที่ไม่กดก็ยังเห็นข้อความตามปกติ
  *  postback data = a=ack&m=ACK-yyMMdd-XXXXX  (ไม่ใช้คำว่า status/check/time เพื่อไม่ชนกับ lineIntent_)
  *  ปลอดภัยเมื่อกดซ้ำ (ไม่เขียนทับเวลาแรก) และตรวจว่าผู้กดคือบัญชี LINE ที่ผูกกับเลขบัตรของข้อความนั้น
@@ -460,8 +460,8 @@ function flexAckDone_(a, already) {
   var d = null; if (a.at) { d = new Date(String(a.at).replace(' ', 'T') + '+07:00'); if (isNaN(d)) d = null; }
   var body = [
     { type: 'text', text: tx_(a.title, 60), size: 'lg', weight: 'bold', wrap: true, color: '#15803d' },
-    { type: 'text', text: (already ? 'ท่านรับทราบข้อความนี้ไว้แล้วเมื่อ ' : 'กลุ่มงานทรัพยากรบุคคลได้รับการยืนยันของท่านแล้ว เมื่อ ') + (d ? thaiDT_(d) : '-'), size: 'sm', color: '#51676f', wrap: true, margin: 'md' },
-    { type: 'text', text: 'หากมีข้อสงสัย ติดต่อกลุ่มงานทรัพยากรบุคคลได้ในวันและเวลาราชการ', size: 'xs', color: '#51676f', wrap: true, margin: 'md' }];
+    { type: 'text', text: (already ? 'ท่านรับทราบข้อความนี้ไว้แล้วเมื่อ ' : 'กลุ่มงานทรัพยากรบุคคล รพ. ได้รับการยืนยันของท่านแล้ว เมื่อ ') + (d ? thaiDT_(d) : '-'), size: 'sm', color: '#51676f', wrap: true, margin: 'md' },
+    { type: 'text', text: 'หากมีข้อสงสัย ติดต่อกลุ่มงานทรัพยากรบุคคล รพ. ได้ในวันและเวลาราชการ', size: 'xs', color: '#51676f', wrap: true, margin: 'md' }];
   return { type: 'flex', altText: ((already ? 'รับทราบไว้แล้ว: ' : 'บันทึกการรับทราบแล้ว: ') + a.title).slice(0, 380), contents: { type: 'bubble', size: 'kilo',
     header: { type: 'box', layout: 'vertical', backgroundColor: '#15803d', paddingAll: '12px', contents: [{ type: 'text', text: '✅ ' + (already ? 'รับทราบแล้ว' : 'บันทึกการรับทราบแล้ว'), color: '#ffffff', weight: 'bold', size: 'md', wrap: true }] },
     body: { type: 'box', layout: 'vertical', contents: body } } };
@@ -480,7 +480,7 @@ function lineAck_(ev, mine, mid) {
     }
     if (!a) {
       if (!mid) return;   // พิมพ์ "รับทราบ" แต่ไม่มีข้อความค้าง: ไม่ตอบ
-      return lineReply_(ev.replyToken, [helpMsg_('ไม่พบข้อความที่ต้องรับทราบ (อาจถูกลบแล้ว) กรุณาติดต่อกลุ่มงานทรัพยากรบุคคล')]);   // กดปุ่มจากการ์ดที่หายไป: ยังแจ้ง
+      return lineReply_(ev.replyToken, [helpMsg_('ไม่พบข้อความที่ต้องรับทราบ (อาจถูกลบแล้ว) กรุณาติดต่อกลุ่มงานทรัพยากรบุคคล รพ.')]);   // กดปุ่มจากการ์ดที่หายไป: ยังแจ้ง
     }
     if (a.cid !== mine.cid) {
       lineLog_(a.sid, mine.cid, 'ack', '', 'บัญชี LINE นี้ไม่ใช่ผู้รับข้อความ ' + a.id, null, 'failed', 'ปฏิเสธการรับทราบ');
@@ -509,7 +509,7 @@ function apiAckList_(token, id) {
 /* --- Webhook (LINE → GAS) --- */
 function webhookKey_() {
   var k = prop_('LINE_WEBHOOK_KEY');
-  if (!k) { k = Utilities.getUuid().replace(/-/g, ''); setProp_('LINE_WEBHOOK_KEY', k); }
+  if (!k) { k = Utilities.getUuid().replace(/-/g, ''); PropertiesService.getScriptProperties().setProperty('LINE_WEBHOOK_KEY', k); }
   return k;
 }
 function lineWebhook_(e, b) {
@@ -524,7 +524,7 @@ function lineWebhook_(e, b) {
     return json_({ ok: false, reason: 'key' });
   }
   var evs = (b && b.events) || [];
-  if (evs.length) { try { setProp_('LINE_LAST_HIT', now_() + ' | ' + evs.map(function (v) { return v.type + (v.type === 'postback' ? ':' + str_(v.postback && v.postback.data).slice(0, 30) : v.type === 'message' ? ':' + str_(v.message && v.message.type) : ''); }).join(', ')); } catch (x2) {} }   // หลักฐานว่าการกดถึง Apps Script (ดูใน lineDiag)
+  if (evs.length) { try { PropertiesService.getScriptProperties().setProperty('LINE_LAST_HIT', now_() + ' | ' + evs.map(function (v) { return v.type + (v.type === 'postback' ? ':' + str_(v.postback && v.postback.data).slice(0, 30) : v.type === 'message' ? ':' + str_(v.message && v.message.type) : ''); }).join(', ')); } catch (x2) {} }   // หลักฐานว่าการกดถึง Apps Script (ดูใน lineDiag)
   var cache = CacheService.getScriptCache();
   evs.forEach(function (ev) {
     var eid = ev && ev.webhookEventId;                                     // LINE ส่งซ้ำ (redelivery) เมื่อตอบช้า → กันประมวลผล/ตอบซ้ำ
@@ -547,6 +547,49 @@ function pendUpsertNow_(uid, name, last, status, cid) {
     if (status === 'pending' && !cid && (str_(cur[4]) === 'claim' || str_(cur[4]) === 'dismissed')) return;
     var rg = s.getRange(row, 5, 1, 2); fmt_(rg, '@'); rg.setValues([[status, cid || '']]);
   } catch (e) {}
+}
+/* ===== ผู้ดูแลระบบทาง LINE =====
+   รายชื่อ LINE userId ของผู้ดูแลระบบเก็บใน Script Property  LINE_ADMIN_UIDS  (คั่นด้วย , หรือขึ้นบรรทัดใหม่) — ไม่ฝัง userId ในโค้ด/Git
+   ผู้ดูแลระบบจะได้รับ: (1) สรุปรายงานประจำเดือน (2) แจ้งเตือนเมื่องานอัตโนมัติ/การส่งรายงานล้มเหลว
+   หมายเหตุ: ต้องเป็น userId ของ OA นี้ และผู้นั้นต้องเพิ่มเพื่อน OA ไว้ ไม่เช่นนั้น LINE จะปฏิเสธการส่ง */
+function lineAdminUids_() { return prop_('LINE_ADMIN_UIDS').split(/[\s,;]+/).filter(function (u) { return /^U[0-9a-f]{32}$/i.test(u); }); }
+function isLineAdmin_(uid) { return lineAdminUids_().indexOf(String(uid || '')) >= 0; }
+function lineAdminPush_(messages, type, text) {
+  var uids = lineAdminUids_();
+  if (!uids.length) return { sent: 0, failed: 0, skipped: 'no_admin' };
+  if (!lineEnabled_()) return { sent: 0, failed: 0, skipped: 'line_off' };
+  return lineSend_(uids, '', '', type || 'admin', 'ระบบ', messages, text || '');
+}
+/* แจ้งเตือนผู้ดูแลระบบ (ข้อความธรรมดา) — จำกัด 1 ครั้ง/ชั่วโมง/หัวข้อ ไม่ throw */
+function lineAdminAlert_(title, detail) {
+  try {
+    if (!rateOk_('admalert_' + String(title).slice(0, 60), 1, 3600)) return;
+    lineAdminPush_([{ type: 'text', text: ('แจ้งเตือนระบบ อวช.\n' + title + (detail ? '\n' + String(detail).slice(0, 300) : '') + '\n' + thaiDT_()).slice(0, 1800) }], 'admin_alert', title);
+  } catch (e) { }
+}
+function flexMonthly_(ym, d, prefix) {
+  var worst = null;
+  (d.stages || []).forEach(function (s) { if (s.sla && s.avg !== null && s.avg !== undefined && !isNaN(+s.avg) && +s.avg > s.sla) { var r = +s.avg / s.sla; if (!worst || r > worst.r) worst = { s: s, r: r }; } });
+  var rows = [frow_('ยื่นใหม่', d.submitted + ' ราย'), frow_('ปิดเคสสำเร็จ', d.closed + ' ราย'), frow_('ยกเลิก', d.cancelled + ' ราย'),
+    frow_('งานค้างในระบบ', d.active + ' ราย (เกินเกณฑ์ ' + d.overdue + ')'), frow_('ใกล้ / เกิน 180 วัน', d.near180 + ' / ' + d.over180 + ' ราย'), frow_('ถาม-ตอบ', d.qa + ' ข้อความ')];
+  var body = [{ type: 'text', text: thMonth_(ym), weight: 'bold', size: 'xl', color: '#0b5a54', wrap: true }, { type: 'separator', margin: 'md' }].concat(rows);
+  if (worst) body.push({ type: 'text', text: 'ขั้นที่ช้ากว่าเกณฑ์มากที่สุด: ' + worst.s.t + ' เฉลี่ย ' + worst.s.avg + ' วัน (เกณฑ์ ' + worst.s.sla + ' วัน)', size: 'xs', color: '#b91c1c', wrap: true, margin: 'lg' });
+  var b = fbubble_((prefix || '') + 'รายงานประจำเดือน', '#0f766e', body);
+  b.footer = { type: 'box', layout: 'vertical', contents: [{ type: 'button', style: 'primary', color: '#0f766e', height: 'sm', action: { type: 'uri', label: 'เปิดรายงาน / ดาวน์โหลดไฟล์', uri: siteUrl_().replace(/\/+$/, '') + '/#admin' } }] };
+  var alt = (prefix || '') + 'รายงานประจำเดือน ' + thMonth_(ym) + ' · ยื่นใหม่ ' + d.submitted + ' · ปิดเคส ' + d.closed + ' · ค้าง ' + d.active + ' (เกินเกณฑ์ ' + d.overdue + ')';
+  return { type: 'flex', altText: alt.slice(0, 380), contents: b };
+}
+function lineMonthlyReport_(ym, d, prefix) {
+  var uids = lineAdminUids_(); if (!uids.length) return { sent: 0, failed: 0, skipped: 'no_admin' };
+  return lineAdminPush_([safeFlex_(function () { return flexMonthly_(ym, d, prefix); }, { id: '' })], 'report', 'รายงานประจำเดือน ' + ym);
+}
+/* กดรันจากเมนู Apps Script เพื่อทดสอบว่าผู้ดูแลระบบได้รับข้อความ (ไม่ส่งรายงานจริง) */
+function testLineAdmins() {
+  var uids = lineAdminUids_();
+  Logger.log('ผู้ดูแลระบบทาง LINE: ' + uids.length + ' คน' + (uids.length ? '' : ' — ยังไม่ได้ตั้ง Script Property LINE_ADMIN_UIDS'));
+  if (!uids.length) return;
+  var r = lineAdminPush_([{ type: 'text', text: '[ทดสอบ] คุณได้รับสิทธิ์ผู้ดูแลระบบ อวช. ทาง LINE — จะได้รับสรุปรายงานประจำเดือนและแจ้งเตือนระบบ' }], 'admin_test', 'ทดสอบผู้ดูแลระบบ');
+  Logger.log('ส่งสำเร็จ ' + r.sent + ' · ล้มเหลว ' + r.failed + (r.errors && r.errors.length ? ' · ' + r.errors.join(' | ') : ''));
 }
 /* ผู้ขอรับการประเมินส่งสติกเกอร์มาในแชท LINE → ระบบไม่ตอบกลับ (เรียกใช้ที่ต้น lineEventCore_) */
 function isStickerEvent_(ev) {
@@ -629,7 +672,7 @@ function lineEventCore_(ev) {
   var cm = /^(?:รหัส|code)?\s*[:：]?\s*(\d{3})[\s\-]?(\d{3})$/i.exec(tn);
   if (cm) return lineConsume_(ev, uid, cm[1] + cm[2]);
   var qm = /^(?:ถาม|ask)(?:\s*[:：]\s*|\s+|$)([\s\S]*)$/i.exec(t);
-  if (qm) return lineAskStaff_(ev, cid, qm[1]);                                   // "ถาม <ข้อความ>" → ส่งถึงกลุ่มงานทรัพยากรบุคคล รพ.สันทราย (แท็บ ถามตอบ)
+  if (qm) return lineAskStaff_(ev, cid, qm[1]);                                   // "ถาม <ข้อความ>" → ส่งถึงกลุ่มงานทรัพยากรบุคคล รพ. (แท็บ ถามตอบ)
   if (/^(ยกเลิกการผูก|ยกเลิก|unlink)$/i.test(t)) {
     if (!cid) return lineReply_(ev.replyToken, [helpMsg_('บัญชี LINE นี้ยังไม่ได้เชื่อมต่อ')]);
     unlinkLine_(cid, uid); pendUpsert_(uid, '', null, 'pending', ''); lineLog_('', cid, 'link', '', 'ผู้ใช้ยกเลิกการผูกเอง', null, 'info', '');
@@ -644,7 +687,7 @@ function lineEventCore_(ev) {
   if (cid) return;   // ผูก LINE แล้ว: พิมพ์ข้อความอิสระ ระบบไม่ตอบ (ยังบันทึกในประวัติ LINE ตามเดิม)
   lineReply_(ev.replyToken, [helpMsg_(helpTxt_)]);
 }
-function helpTxtFor_(cid) { return (cid ? 'คำสั่งที่ใช้ได้:\n• สถานะ (หรือ แจ้งสถานะปัจจุบัน) — ดูความคืบหน้าปัจจุบัน (หรือพิมพ์เลขบัตร/รหัสเอกสาร AWC-… เพื่อค้นหา)\n• ระยะเวลารวมปัจจุบัน — ดูระยะเวลาของเล่ม 1 / เล่ม 2 และรวมตั้งแต่เริ่มต้น\n• ถาม <ข้อความ> — ส่งคำถามถึงกลุ่มงานทรัพยากรบุคคล รพ.สันทราย (เฉพาะเรื่องสำคัญ)\n• ยกเลิกการผูก — หยุดรับแจ้งเตือน' : 'ยังไม่ได้เชื่อมต่อบัญชี พิมพ์เลขบัตรประชาชน 13 หลักที่นี่เพื่อเชื่อมต่อ หรือขอรหัส 6 หลักที่หน้าเว็บแล้วพิมพ์รหัสที่นี่'); }
+function helpTxtFor_(cid) { return (cid ? 'คำสั่งที่ใช้ได้:\n• สถานะ (หรือ แจ้งสถานะปัจจุบัน) — ดูความคืบหน้าปัจจุบัน (หรือพิมพ์เลขบัตร/รหัสเอกสาร AWC-… เพื่อค้นหา)\n• ระยะเวลารวมปัจจุบัน — ดูระยะเวลาของเล่ม 1 / เล่ม 2 และรวมตั้งแต่เริ่มต้น\n• ถาม <ข้อความ> — ส่งคำถามถึงกลุ่มงานทรัพยากรบุคคล รพ. (เฉพาะเรื่องสำคัญ)\n• ยกเลิกการผูก — หยุดรับแจ้งเตือน' : 'ยังไม่ได้เชื่อมต่อบัญชี พิมพ์เลขบัตรประชาชน 13 หลักที่นี่เพื่อเชื่อมต่อ หรือขอรหัส 6 หลักที่หน้าเว็บแล้วพิมพ์รหัสที่นี่'); }
 /* จัดกลุ่มคำสั่งแบบหลวม ๆ จากข้อความ/ข้อมูล postback ของ Rich Menu → 'status' | 'duration' | 'help' | '' */
 function lineIntent_(s) {
   s = String(s == null ? '' : s);
@@ -662,7 +705,7 @@ function bindMode_() { return prop_('LINE_BIND_MODE') === 'phone' ? 'phone' : 'c
  * คืน true = จัดการและตอบแล้ว | false = ให้ไหลไปขั้นตอนเดิม (ตรวจเบอร์โทร) เช่น เลขบัตรนี้มีบัญชี LINE อื่นผูกอยู่แล้ว */
 function lineBindByCid_(ev, uid, cid) {
   if (!lineEnabled_()) return false;
-  if (!rateOk_('lb_' + uid, 6, 900)) { lineReply_(ev.replyToken, [{ type: 'text', text: 'ลองหลายครั้งเกินไป กรุณารอ 15 นาที หรือแจ้งกลุ่มงานทรัพยากรบุคคล รพ.สันทราย ให้ผูกบัญชีให้' }]); return true; }
+  if (!rateOk_('lb_' + uid, 6, 900)) { lineReply_(ev.replyToken, [{ type: 'text', text: 'ลองหลายครั้งเกินไป กรุณารอ 15 นาที หรือแจ้งกลุ่มงานทรัพยากรบุคคล รพ. ให้ผูกบัญชีให้' }]); return true; }
   if (!validCid_(cid)) { lineReply_(ev.replyToken, [helpMsg_('เลขบัตรประชาชนไม่ถูกต้อง ตรวจสอบตัวเลขอีกครั้ง')]); return true; }
   var items = subs_().filter(function (r) { return r.cid === cid; });
   if (!staffByCid_(cid) && !items.length) {
@@ -688,7 +731,7 @@ function lineLookup_(ev, uid, mineCid, code, cid) {
   if (code) { var one = findSub_(code); if (one) { items = [one]; cid = one.cid; } }
   else if (validCid_(cid)) items = subs_().filter(function (r) { return r.cid === cid; }).reverse().slice(0, 4);
   else return lineReply_(ev.replyToken, [helpMsg_('เลขบัตรประชาชนไม่ถูกต้อง ตรวจสอบตัวเลขอีกครั้ง')]);
-  var hasPh = phonesOf_(cid).length, claimable = !mineCid && !code && lineEnabled_() && !hasPh && (!!staffByCid_(cid) || items.length > 0);   // เลขบัตรมีในระบบ แต่ไม่มีเบอร์ให้ยืนยัน → ส่งเป็นคำขอให้ HR อนุมัติ
+  var hasPh = phonesOf_(cid).length, claimable = !mineCid && !code && lineEnabled_() && !hasPh && (!!staffByCid_(cid) || items.length > 0);   // เลขบัตรมีในระบบ แต่ไม่มีเบอร์ให้ยืนยัน → ส่งเป็นคำขอให้ กลุ่มงานทรัพยากรบุคคล รพ. อนุมัติ
   if (!items.length) {
     var known = cid && !code && !!staffByCid_(cid);
     if (claimable) { lineClaim_(uid, cid); return lineReply_(ev.replyToken, [helpMsg_(CLAIM_TXT_ + '\n\n(ยังไม่พบรายการยื่นผลงาน อวช. ของท่าน)')]); }
@@ -699,7 +742,7 @@ function lineLookup_(ev, uid, mineCid, code, cid) {
     var tip;
     if (hasPh) { tip = 'ต้องการรับแจ้งเตือนอัตโนมัติเมื่อสถานะเปลี่ยน? พิมพ์เลข 4 ตัวท้ายของเบอร์โทรที่ลงทะเบียนไว้ (ภายใน 10 นาที)'; CacheService.getScriptCache().put('lw_' + uid, cid, 600); }
     else if (claimable) { lineClaim_(uid, cid); tip = CLAIM_TXT_; }
-    else tip = 'ต้องการรับแจ้งเตือนอัตโนมัติ? ยังไม่มีเบอร์โทรในระบบ กรุณาแจ้งกลุ่มงานทรัพยากรบุคคล รพ.สันทราย ให้ผูกบัญชี LINE นี้ให้';
+    else tip = 'ต้องการรับแจ้งเตือนอัตโนมัติ? ยังไม่มีเบอร์โทรในระบบ กรุณาแจ้งกลุ่มงานทรัพยากรบุคคล รพ. ให้ผูกบัญชี LINE นี้ให้';
     msgs.push(helpMsg_(tip));
   }
   lineLog_(items[0].id, cid, 'bot', '', 'ตอบสถานะจากการพิมพ์' + (code ? 'รหัสเอกสาร' : 'เลขบัตร') + ' ' + items.length + ' รายการ', null, 'sent', '');
@@ -708,11 +751,11 @@ function lineLookup_(ev, uid, mineCid, code, cid) {
 /* เลขบัตรอยู่ในทะเบียน (allstaff หรือแท็บยื่นอวช) แต่ไม่มีเบอร์โทรให้ยืนยันตัวตน (เช่น ผู้ขอรับการประเมินก่อนมีระบบ / ผูกด้วยเลขบัตรไม่ได้เพราะมี LINE อื่นผูกอยู่)
  * → ไม่ผูกอัตโนมัติ (กันผู้อื่นสวมรอย) แต่บันทึกเป็น "คำขอผูก" สถานะ claim ในแท็บ LinePending พร้อมเลขบัตรที่พิมพ์มา
  *   เจ้าหน้าที่เห็นที่แท็บ LINE → "เพิ่มเพื่อนแล้วแต่ยังไม่ผูก" ตรวจแล้วกด "อนุมัติ" ระบบผูกให้และส่งข้อความแจ้งผู้ใช้ (ไม่ต้องพิมพ์ซ้ำ) */
-var CLAIM_TXT_ = 'ยังไม่มีเบอร์โทรของท่านในทะเบียน จึงยืนยันตัวตนอัตโนมัติไม่ได้\nระบบส่งคำขอผูกบัญชี LINE นี้ให้กลุ่มงานทรัพยากรบุคคล รพ.สันทราย ตรวจสอบแล้ว เมื่อเจ้าหน้าที่ผูกให้ ท่านจะได้รับข้อความยืนยันที่นี่ ไม่ต้องพิมพ์ซ้ำ\nหากต้องการให้เร็วขึ้น แจ้งกลุ่มงานทรัพยากรบุคคล รพ.สันทราย ว่าได้ส่งคำขอแล้ว';
+var CLAIM_TXT_ = 'ยังไม่มีเบอร์โทรของท่านในทะเบียน จึงยืนยันตัวตนอัตโนมัติไม่ได้\nระบบส่งคำขอผูกบัญชี LINE นี้ให้กลุ่มงานทรัพยากรบุคคล รพ. ตรวจสอบแล้ว เมื่อเจ้าหน้าที่ผูกให้ ท่านจะได้รับข้อความยืนยันที่นี่ ไม่ต้องพิมพ์ซ้ำ\nหากต้องการให้เร็วขึ้น แจ้งกลุ่มงานทรัพยากรบุคคล รพ. ว่าได้ส่งคำขอแล้ว';
 function lineClaim_(uid, cid) {
   var pr = pendRow_(uid);
   pendUpsert_(uid, '', 'คำขอผูก: ' + maskT_(cid), 'claim', cid);
-  if (!(pr && pr.st === 'claim' && pr.cid === cid)) lineLog_('', cid, 'link', '', 'ผู้ใช้ขอให้ HR ผูกบัญชี LINE (เลขบัตรอยู่ในทะเบียนแต่ไม่มีเบอร์โทรให้ยืนยัน)', null, 'info', 'userId=' + uid);
+  if (!(pr && pr.st === 'claim' && pr.cid === cid)) lineLog_('', cid, 'link', '', 'ผู้ใช้ขอให้ กลุ่มงานทรัพยากรบุคคล รพ. ผูกบัญชี LINE (เลขบัตรอยู่ในทะเบียนแต่ไม่มีเบอร์โทรให้ยืนยัน)', null, 'info', 'userId=' + uid);
 }
 function pendRow_(uid) {
   try {
@@ -725,8 +768,8 @@ function pendRow_(uid) {
 function lineVerifyPhone_(ev, uid, l4) {
   var c = CacheService.getScriptCache(), cid = c.get('lw_' + uid);
   if (!cid) return lineReply_(ev.replyToken, [helpMsg_('หมดเวลาแล้ว กรุณาพิมพ์เลขบัตรประชาชน 13 หลักใหม่อีกครั้ง')]);
-  if (!rateOk_('lwr_' + uid, 8, 900)) return lineReply_(ev.replyToken, [{ type: 'text', text: 'ลองหลายครั้งเกินไป กรุณารอ 15 นาที หรือแจ้งกลุ่มงานทรัพยากรบุคคล รพ.สันทราย ให้ผูกบัญชีให้' }]);
-  if (!phonesOf_(cid).some(function (p) { return p.slice(-4) === l4; })) return lineReply_(ev.replyToken, [{ type: 'text', text: 'เลข 4 ตัวท้ายไม่ตรงกับในระบบ ลองพิมพ์ใหม่ได้ หรือแจ้งกลุ่มงานทรัพยากรบุคคล รพ.สันทราย ให้ผูกให้' }]);
+  if (!rateOk_('lwr_' + uid, 8, 900)) return lineReply_(ev.replyToken, [{ type: 'text', text: 'ลองหลายครั้งเกินไป กรุณารอ 15 นาที หรือแจ้งกลุ่มงานทรัพยากรบุคคล รพ. ให้ผูกบัญชีให้' }]);
+  if (!phonesOf_(cid).some(function (p) { return p.slice(-4) === l4; })) return lineReply_(ev.replyToken, [{ type: 'text', text: 'เลข 4 ตัวท้ายไม่ตรงกับในระบบ ลองพิมพ์ใหม่ได้ หรือแจ้งกลุ่มงานทรัพยากรบุคคล รพ. ให้ผูกให้' }]);
   c.remove('lw_' + uid);
   linkLine_(cid, uid, lineProfile_(uid), 'chat');
   lineLog_('', cid, 'link', '', 'ผูกบัญชี LINE สำเร็จ (ยืนยันในแชท)', null, 'success', '');
@@ -759,7 +802,7 @@ function lineAskStaff_(ev, cid, text) {
   catch (err) { return lineReply_(ev.replyToken, [helpMsg_(String(err.message || err))]); }
   log_('qa_ask', '', 'success', it.id + ' (LINE)');
   lineLog_(it.id, cid, 'bot', '', 'รับคำถามจาก LINE ส่งถึงเจ้าหน้าที่', null, 'sent', '');
-  lineReply_(ev.replyToken, [helpMsg_('ส่งคำถามถึงกลุ่มงานทรัพยากรบุคคล รพ.สันทราย แล้ว (รายการ ' + it.id + ')\nเจ้าหน้าที่จะตอบกลับทาง LINE นี้ · พิมพ์ "สถานะ" เพื่อดูความคืบหน้าระหว่างรอ')]);
+  lineReply_(ev.replyToken, [helpMsg_('ส่งคำถามถึงกลุ่มงานทรัพยากรบุคคล รพ. แล้ว (รายการ ' + it.id + ')\nเจ้าหน้าที่จะตอบกลับทาง LINE นี้ · พิมพ์ "สถานะ" เพื่อดูความคืบหน้าระหว่างรอ')]);
 }
 
 /* ======================================================================
@@ -773,7 +816,7 @@ function phonesOf_(cid) {
 }
 /* ยืนยันตัวตน 2 ปัจจัย: เลขบัตร + เลข 4 ตัวท้ายของเบอร์โทรที่มีในระบบ (ป้องกันผู้อื่นผูก LINE แทนเจ้าของ) */
 function apiLineLinkReq_(cidRaw, last4) {
-  if (!lineEnabled_()) throw new Error('ระบบ LINE ยังไม่เปิดใช้งาน กรุณาติดต่อ HR');
+  if (!lineEnabled_()) throw new Error('ระบบ LINE ยังไม่เปิดใช้งาน กรุณาติดต่อ กลุ่มงานทรัพยากรบุคคล รพ.');
   var cid = digits_(cidRaw), l4 = digits_(last4);
   if (cid.length !== 13 || l4.length !== 4) throw new Error('กรุณากรอกเลขบัตร 13 หลัก และเลขท้ายเบอร์โทร 4 หลัก');
   if (!rateOk_('lr_' + cid, 5, 900)) throw new Error('ขอรหัสบ่อยเกินไป กรุณารอ 15 นาที');
@@ -781,7 +824,7 @@ function apiLineLinkReq_(cidRaw, last4) {
   var ph = phonesOf_(cid);
   if (!known || !ph.some(function (p) { return p.slice(-4) === l4; })) {
     log_('line_linkreq', '', 'fail', 'cid …' + cid.slice(-4));
-    throw new Error(known && !ph.length ? 'ยังไม่มีเบอร์โทรของท่านในระบบ กรุณาติดต่อ HR เพื่อผูกบัญชี LINE' : 'ข้อมูลไม่ตรงกับในระบบ กรุณาตรวจสอบเลขบัตรและเลขท้ายเบอร์โทร');
+    throw new Error(known && !ph.length ? 'ยังไม่มีเบอร์โทรของท่านในระบบ กรุณาติดต่อ กลุ่มงานทรัพยากรบุคคล รพ. เพื่อผูกบัญชี LINE' : 'ข้อมูลไม่ตรงกับในระบบ กรุณาตรวจสอบเลขบัตรและเลขท้ายเบอร์โทร');
   }
   var c = CacheService.getScriptCache(), code = '';
   for (var i = 0; i < 8; i++) { code = ('00000' + Math.floor(Math.random() * 1000000)).slice(-6); if (!c.get('lc_' + code)) break; }
@@ -798,7 +841,7 @@ function apiLineLinkCheck_(code) {
 }
 
 /* ======================================================================
- *  LINE: กลุ่มงานทรัพยากรบุคคล รพ.สันทราย
+ *  LINE: กลุ่มงานทรัพยากรบุคคล รพ.
  * ====================================================================== */
 /* ข้อมูล LINE ของรายการเดียว: ผู้รับ + ประวัติการแจ้งเตือน/การกดทั้งหมด */
 function apiLineInfo_(token, id) {
@@ -943,13 +986,13 @@ function apiLineAdd_(token, cid, uid) {
   linkLine_(cid, uid, lineProfile_(uid), 'admin:' + u.u);
   lineLog_('', cid, 'link', u.n, wasClaim ? 'ผู้ดูแลอนุมัติคำขอผูกบัญชี' : 'ผู้ดูแลผูกบัญชีให้', null, 'success', '');
   log_('line_add', u.u, 'success', 'cid …' + cid.slice(-4));
-  /* แจ้งผู้ขอรับการประเมินทาง LINE ทุกครั้งที่ HR ผูกให้สำเร็จ (ทั้งอนุมัติคำขอและผูกให้เอง) — 1 ข้อความ นับโควตา push
-   * แสดงเลขบัตรแบบปิดบัง เพื่อให้เจ้าของบัญชีทักท้วงได้ถ้า HR ผูกผิดคน (ไม่แสดงชื่อ เพื่อไม่เปิดเผยข้อมูลของผู้อื่นหากผูกผิด) */
+  /* แจ้งผู้ขอรับการประเมินทาง LINE ทุกครั้งที่ กลุ่มงานทรัพยากรบุคคล รพ. ผูกให้สำเร็จ (ทั้งอนุมัติคำขอและผูกให้เอง) — 1 ข้อความ นับโควตา push
+   * แสดงเลขบัตรแบบปิดบัง เพื่อให้เจ้าของบัญชีทักท้วงได้ถ้า กลุ่มงานทรัพยากรบุคคล รพ. ผูกผิดคน (ไม่แสดงชื่อ เพื่อไม่เปิดเผยข้อมูลของผู้อื่นหากผูกผิด) */
   var notified = false, notifyErr = '';
   if (lineEnabled_()) {
-    var r = linePush_(uid, [helpMsg_('กลุ่มงานทรัพยากรบุคคล รพ.สันทราย ผูกบัญชี LINE นี้กับเลขบัตร ' + maskT_(cid) + ' เรียบร้อยแล้ว ✅\nต่อไปนี้ท่านจะได้รับแจ้งเตือนเมื่อสถานะผลงาน อวช. เปลี่ยน พิมพ์ \"สถานะ\" เพื่อดูสถานะล่าสุด\nหากไม่ใช่เลขบัตรของท่าน กรุณาแจ้งกลุ่มงานทรัพยากรบุคคล รพ.สันทราย ทันที')]);
+    var r = linePush_(uid, [helpMsg_('กลุ่มงานทรัพยากรบุคคล รพ. ผูกบัญชี LINE นี้กับเลขบัตร ' + maskT_(cid) + ' เรียบร้อยแล้ว ✅\nต่อไปนี้ท่านจะได้รับแจ้งเตือนเมื่อสถานะผลงาน อวช. เปลี่ยน พิมพ์ \"สถานะ\" เพื่อดูสถานะล่าสุด\nหากไม่ใช่เลขบัตรของท่าน กรุณาแจ้งกลุ่มงานทรัพยากรบุคคล รพ. ทันที')]);
     notified = !!r.ok; if (!r.ok) notifyErr = ((r.err || ('HTTP ' + r.status)) + '').slice(0, 120);
-    lineLog_('', cid, 'bot', u.n, 'แจ้งผู้ใช้ว่า HR ผูกบัญชีให้แล้ว', null, notified ? 'sent' : 'fail', notified ? 'userId=' + uid : notifyErr + ' userId=' + uid);
+    lineLog_('', cid, 'bot', u.n, 'แจ้งผู้ใช้ว่า กลุ่มงานทรัพยากรบุคคล รพ. ผูกบัญชีให้แล้ว', null, notified ? 'sent' : 'fail', notified ? 'userId=' + uid : notifyErr + ' userId=' + uid);
   }
   return { notified: notified, notifyErr: notifyErr };
 }
@@ -964,7 +1007,7 @@ function apiLinePending_(token) {
   var cand = subs_().filter(function (r) { return !linked[r.cid]; });
   var rows = v.map(function (r) { return { uid: str_(r[0]), name: str_(r[1]), at: str_(r[2]), last: str_(r[3]), st: str_(r[4]), claimCid: digits_(r[5]), sent: str_(r[6]) }; })
     .filter(function (r) { return (r.st === 'pending' || r.st === 'claim') && !linkedUid[r.uid]; }).reverse().slice(0, 100);
-  rows.sort(function (a, b) { return (a.st === 'claim' ? 0 : 1) - (b.st === 'claim' ? 0 : 1); });   // คำขอที่รอ HR อนุมัติขึ้นก่อน
+  rows.sort(function (a, b) { return (a.st === 'claim' ? 0 : 1) - (b.st === 'claim' ? 0 : 1); });   // คำขอที่รอ กลุ่มงานทรัพยากรบุคคล รพ. อนุมัติขึ้นก่อน
   rows.forEach(function (r) {
     if (r.st === 'claim' && validCid_(r.claimCid)) {
       var sf = staffByCid_(r.claimCid), sb = sf ? null : subs_().filter(function (x) { return x.cid === r.claimCid; })[0];
@@ -984,10 +1027,10 @@ function apiLinePending_(token) {
  *    ผู้ขอรับการประเมินที่ยังไม่ได้เพิ่มเพื่อน LINE OA ไม่มี userId จึงส่งไม่ได้ (ต้องให้เพิ่มเพื่อนก่อน)
  *  - ส่ง 1 ข้อความ/คน (การ์ดคู่มือพร้อมข้อความนำ) นับโควตา push · ทั้งกลุ่ม: ข้ามคนที่เพิ่งส่งไปภายใน MANUAL_GAP_HOURS ชม. · ส่งไม่เกิน REMIND_MAX_PER_RUN คน/ครั้ง
  *    และไม่เกินโควตาที่เหลือของเดือน (อ่านจาก LINE) · บันทึกเวลาส่งล่าสุดไว้คอลัมน์ \"เตือนล่าสุด\" (ไม่นับเป็นจำนวนครั้งเตือนอัตโนมัติ)
- *  p = { uid } ส่งรายคน | { all: true } ส่งทั้งกลุ่ม (สถานะ pending เท่านั้น ไม่รวมคนที่รอ HR อนุมัติ) | เพิ่ม dry: true เพื่อดูจำนวนก่อน ไม่ส่งจริง
+ *  p = { uid } ส่งรายคน | { all: true } ส่งทั้งกลุ่ม (สถานะ pending เท่านั้น ไม่รวมคนที่รอ กลุ่มงานทรัพยากรบุคคล รพ. อนุมัติ) | เพิ่ม dry: true เพื่อดูจำนวนก่อน ไม่ส่งจริง
  * ====================================================================== */
 var MANUAL_GAP_HOURS = 24;
-var MANUAL_LEAD_ = 'บัญชี LINE นี้ยังไม่ได้เชื่อมต่อกับระบบติดตามสถานะ อวช. จึงยังไม่ได้รับแจ้งเตือนเมื่อสถานะผลงานเปลี่ยน กลุ่มงานทรัพยากรบุคคล รพ.สันทราย ส่งคู่มือให้เพื่อเชื่อมต่อ';
+var MANUAL_LEAD_ = 'บัญชี LINE นี้ยังไม่ได้เชื่อมต่อกับระบบติดตามสถานะ อวช. จึงยังไม่ได้รับแจ้งเตือนเมื่อสถานะผลงานเปลี่ยน กลุ่มงานทรัพยากรบุคคล รพ. ส่งคู่มือให้เพื่อเชื่อมต่อ';
 function lineQuotaLeft_() {   // โควตา push ที่เหลือของเดือน (-1 = ไม่ทราบ/ไม่จำกัด)
   try {
     var q = lineCall_('get', '/v2/bot/message/quota'), cu = lineCall_('get', '/v2/bot/message/quota/consumption');
@@ -1066,7 +1109,7 @@ function remindText_(tried) {
     ' จึงยังไม่ได้รับแจ้งเตือนเมื่อสถานะผลงานเปลี่ยน\n\nวิธีเชื่อมต่อ (เลือกวิธีใดวิธีหนึ่ง)\n' +
     '1) พิมพ์เลขบัตรประชาชน 13 หลักของท่านที่นี่ในแชทนี้ก่อน ระบบเชื่อมต่อให้ทันที (ต้องเคยยื่นเอกสารในระบบแล้ว)\n' +
     '2) ถ้าเชื่อมต่อด้วยเลขบัตรไม่ได้ ให้ไปรับรหัสในระบบเอง: เปิด ' + site + ' → ติดตามสถานะ → กด "เชื่อมต่อ LINE" รับรหัส 6 หลัก แล้วพิมพ์รหัสที่นี่\n\n' +
-    'ดูคู่มือภาพประกอบได้ที่การ์ดด้านล่าง หากยังไม่สำเร็จ พิมพ์ "ช่วยเหลือ" หรือแจ้งกลุ่มงานทรัพยากรบุคคล รพ.สันทราย ให้ผูกให้ได้';
+    'ดูคู่มือภาพประกอบได้ที่การ์ดด้านล่าง หากยังไม่สำเร็จ พิมพ์ "ช่วยเหลือ" หรือแจ้งกลุ่มงานทรัพยากรบุคคล รพ. ให้ผูกให้ได้';
 }
 function remindUnlinked_(dry) {
   if (!lineEnabled_()) return { ok: false, err: 'ยังไม่ได้ตั้งค่า LINE (LINE_CHANNEL_ACCESS_TOKEN)' };
