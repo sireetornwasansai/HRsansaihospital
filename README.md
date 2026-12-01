@@ -15,6 +15,22 @@
 | ฐานข้อมูล | Google Sheets (แท็บสร้างให้อัตโนมัติ) และ Google Drive สำหรับไฟล์แนบ |
 | การแจ้งเตือน | LINE Messaging API, อีเมล (MailApp) |
 
+## ภาพรวมการทำงาน (สำหรับผู้บริหาร)
+
+![ภาพรวมการทำงานของระบบ](diagrams/executive-workflow.svg)
+
+รายละเอียดเกณฑ์วันต่อขั้น: [`diagrams/evaluation-process.svg`](diagrams/evaluation-process.svg)
+
+### Workflow แยกตามระดับตำแหน่ง
+
+| เส้นทาง | แผนภาพ | จุดเด่น |
+|---|---|---|
+| ชำนาญงาน (จาก ปฏิบัติงาน) | [`workflow-chamnan-ngan`](diagrams/workflow-chamnan-ngan.svg) | เล่ม 2 ผ่าน รพ. → สำนักงานสาธารณสุขจังหวัดเชียงใหม่ (สสจ.) → คณะกรรมการ |
+| ชำนาญการ (จาก ปฏิบัติการ) | [`workflow-chamnan-karn`](diagrams/workflow-chamnan-karn.svg) | เส้นทางเดียวกับชำนาญงาน |
+| ชำนาญการพิเศษ (จาก ชำนาญการ) | [`workflow-chamnan-karn-phiset`](diagrams/workflow-chamnan-karn-phiset.svg) | เล่ม 2 ผ่านศาลากลางและเขตสุขภาพที่ 1 + ขั้นออกคำสั่งรักษาการ |
+
+ระดับ "ชำนาญงาน → อาวุโส" และ "ชำนาญการพิเศษ → เชี่ยวชาญ" ใช้เส้นทางเล่ม 2 เดียวกับชำนาญการพิเศษ แต่ไม่มีขั้นคำสั่งรักษาการ (ตาราง `TRACK_TIER` ใน `Code.gs`)
+
 ## ภาพรวมสถาปัตยกรรม
 
 ![สถาปัตยกรรมระบบ](diagrams/system-architecture.svg)
