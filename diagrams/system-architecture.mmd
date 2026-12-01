@@ -1,0 +1,54 @@
+---
+title: สถาปัตยกรรมระบบติดตามสถานะการประเมินผลงาน (อวช.) โรงพยาบาลสันทราย
+---
+flowchart TD
+  classDef user fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+  classDef web fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef gas fill:#ede9fe,stroke:#6d28d9,color:#3b0764
+  classDef data fill:#fef9c3,stroke:#a16207,color:#713f12
+  classDef ext fill:#ffe4e6,stroke:#be123c,color:#881337
+
+  subgraph U["ผู้ใช้งาน"]
+    A["ผู้ขอรับการประเมิน<br/>(เว็บ + LINE)"]:::user
+    H["กลุ่มงานทรัพยากรบุคคล รพ.<br/>(ผู้ดูแลระบบ)"]:::user
+  end
+
+  LINE["LINE Messaging API<br/>(แชท · Rich menu · แจ้งเตือน)"]:::ext
+
+  subgraph V["Vercel · GitHub (ไม่ต้อง build)"]
+    W["index.html · consent.js (PDPA)<br/>sw.js (PWA) · manual/ · assets/"]:::web
+    P1["/api/gas<br/>พร็อกซีหลบ CORS"]:::web
+    P2["/api/line<br/>ตรวจลายเซ็น LINE แล้วส่งต่อ"]:::web
+  end
+
+  subgraph G["Google Apps Script (Web App)"]
+    D["Code.gs · doPost<br/>API ติดตามสถานะ + ขั้นตอน"]:::gas
+    L["Line.gs<br/>webhook · ผูกบัญชี · push"]:::gas
+    F["Fte.gs<br/>ระบบอัตรากำลัง (FTE)"]:::gas
+    T["ตัวตั้งเวลา<br/>keepWarm · remindSurvey · รายงานรายเดือน<br/>cleanTmpUploads · remindUnlinked"]:::gas
+  end
+
+  subgraph S["ที่เก็บข้อมูล (Google)"]
+    SH[("Google Sheets<br/>ยื่นอวช · ประวัติสถานะ · LineUsers<br/>ActivityLog · Users · FAQ")]:::data
+    DR[("Google Drive<br/>ไฟล์แนบเล่ม 2 / ไฟล์แก้ไข")]:::data
+    PR["Script Properties<br/>รหัสผ่าน · โทเค็น LINE"]:::data
+  end
+
+  MAIL["อีเมล (MailApp)<br/>แจ้ง กลุ่มงานทรัพยากรบุคคล รพ."]:::ext
+
+  A -->|เปิดหน้าเว็บ / ติดตามสถานะ| W
+  H -->|เข้าสู่ระบบ / อัปเดตสถานะ| W
+  A -->|แชทพิมพ์เลขบัตร / ดูสถานะ| LINE
+  W -->|POST JSON| P1
+  P1 -->|ส่งต่อคำขอ| D
+  LINE -->|Webhook| P2
+  P2 -->|ส่งต่อพร้อมรหัส k| L
+  D --> L
+  D --> F
+  T --> D
+  D -->|อ่าน/เขียนแถวข้อมูล| SH
+  F -->|ใช้ชีทชุดเดียวกัน| SH
+  D -->|บันทึก/อ่านไฟล์| DR
+  D -.->|อ่านค่าตั้งค่า| PR
+  L -->|push ข้อความ| LINE
+  D -->|แจ้งเมื่อมีไฟล์แนบ| MAIL
